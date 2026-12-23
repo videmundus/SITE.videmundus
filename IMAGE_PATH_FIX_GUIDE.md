@@ -60,7 +60,7 @@ readonly correctedImagePath = computed(() => {
 
 ## 📝 Mudanças Realizadas
 
-### 1. [decision-making-in-the-field.component.ts](C:/Projetos/videmundus.Corp/videmundus.Site/src/app/features/custom-page-block/mundus-data-collector/decision-making-in-the-field.component.ts)
+### 1. [decision-making-in-the-field.component.ts](C:/Projetos/videmundus/SITE.videmundus/src/app/features/custom-page-block/mundus-data-collector/decision-making-in-the-field.component.ts)
 
 **Adicionado:**
 - Importação de `computed` do Angular
@@ -74,7 +74,7 @@ console.log('  - fullWidthImage (original):', contentValue.fullWidthImage);
 console.log('  - fullWidthImage (corrigido):', imagePath);
 ```
 
-### 2. [decision-making-in-the-field.component.html](C:/Projetos/videmundus.Corp/videmundus.Site/src/app/features/custom-page-block/mundus-data-collector/decision-making-in-the-field.component.html)
+### 2. [decision-making-in-the-field.component.html](C:/Projetos/videmundus/SITE.videmundus/src/app/features/custom-page-block/mundus-data-collector/decision-making-in-the-field.component.html)
 
 **Mudanças:**
 - `[src]="content().fullWidthImage"` → `[src]="correctedImagePath()"`

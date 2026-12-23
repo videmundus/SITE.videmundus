@@ -1,5 +1,5 @@
 RESUMO TECNICO PARA RETOMADA DO PROJETO
-Videmundus.Site
+SITE.videmundus
 Data da inspecao: 2026-11-03
 
 ===============================================================================
@@ -18,7 +18,7 @@ backend chamado pela aplicacao. Portanto, nao se deve considerar esta inferencia
 como confirmacao de todos os requisitos de negocio.
 
 Escopo observado:
-- Um workspace Angular e um projeto de aplicacao: videmundus.Site.
+- Um workspace Angular e um projeto de aplicacao: SITE.videmundus.
 - Codigo em src/, configuracoes na raiz, public/favicon.ico e material de apoio
   em _docs/ e _videos/.
 - Build de producao e alvo de testes executados nesta analise.
@@ -145,7 +145,7 @@ src/app/app.css
 
 src/app/app.spec.ts
   Teste gerado de scaffold. Verifica criacao do componente e o texto
-  "Hello, videmundus.Site". Nao cobre rota, carregamento de pagina, API, blocos
+  "Hello, SITE.videmundus". Nao cobre rota, carregamento de pagina, API, blocos
   nem SSR. O teste nao chegou a executar durante a analise, pois o runner falhou
   antes; quando o runner estiver funcionando, revisar tambem os providers de
   Router necessarios ao componente raiz.
@@ -288,7 +288,7 @@ AGENTS.md
   tipos estritos e requisitos WCAG/axe.
 
 angular.json
-  Um projeto de aplicacao chamado videmundus.Site. Builder
+  Um projeto de aplicacao chamado SITE.videmundus. Builder
   @angular/build:application, estilos src/styles.css, assets de public/, entrada
   browser src/main.ts, entrada server src/main.server.ts e SSR src/server.ts.
   Build production habilita hashing e limites de bundle. Alvos: build, serve e
@@ -469,7 +469,7 @@ Comandos ja declarados no projeto:
   npm start
   npm test
   npm run build
-  npm run serve:ssr:videmundus.Site
+  npm run serve:ssr:SITE.videmundus
 
 ===============================================================================
 8. LIMITES E OBSERVACOES FINAIS

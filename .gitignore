@@ -306,7 +306,7 @@ $RECYCLE.BIN/
 
 
 #######################################################################################################################
-## videmundus.Site (Angular):
+## SITE.videmundus (Angular):
 #######################################################################################################################
 
 # Pasta de build e temporários do Angular (Sem a barra inicial para funcionar recursivo)
@@ -332,5 +332,5 @@ typings/
 *.tsbuildinfo
 .eslintcache
 
-videmundus.Site/_docs/
-videmundus.Site/_videos/
+SITE.videmundus/_docs/
+SITE.videmundus/_videos/

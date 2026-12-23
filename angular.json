@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "videmundus.Site": {
+    "SITE.videmundus": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -64,10 +64,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "videmundus.Site:build:production"
+              "buildTarget": "SITE.videmundus:build:production"
             },
             "development": {
-              "buildTarget": "videmundus.Site:build:development"
+              "buildTarget": "SITE.videmundus:build:development"
             }
           },
           "defaultConfiguration": "development"

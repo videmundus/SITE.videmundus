@@ -6,7 +6,7 @@ Botão "Falar com Especialista" foi adicionado ao hero section do componente `in
 
 ## ✨ Arquivos Modificados
 
-### 1. [intro-mundus-data-collector.component.html](C:/Projetos/videmundus.Corp/videmundus.Site/src/app/features/custom-page-block/mundus-data-collector/intro-mundus-data-collector.component.html)
+### 1. [intro-mundus-data-collector.component.html](C:/Projetos/videmundus/SITE.videmundus/src/app/features/custom-page-block/mundus-data-collector/intro-mundus-data-collector.component.html)
 
 **Adicionado:**
 ```html
@@ -19,7 +19,7 @@ Botão "Falar com Especialista" foi adicionado ao hero section do componente `in
 
 **Localização:** Após `</div>` de `.container`, dentro de `<section class="section-hero">`
 
-### 2. [intro-mundus-data-collector.component.css](C:/Projetos/videmundus.Corp/videmundus.Site/src/app/features/custom-page-block/mundus-data-collector/intro-mundus-data-collector.component.css)
+### 2. [intro-mundus-data-collector.component.css](C:/Projetos/videmundus/SITE.videmundus/src/app/features/custom-page-block/mundus-data-collector/intro-mundus-data-collector.component.css)
 
 **Estilos adicionados:**
 
@@ -109,7 +109,7 @@ Botão "Falar com Especialista" foi adicionado ao hero section do componente `in
 - Fonte: 0.875rem
 - Padding: 8px 16px (reduzido)
 
-### 3. [mundus-data-collector-contact.component.html](C:/Projetos/videmundus.Corp/videmundus.Site/src/app/features/custom-page-block/mundus-data-collector/mundus-data-collector-contact.component.html)
+### 3. [mundus-data-collector-contact.component.html](C:/Projetos/videmundus/SITE.videmundus/src/app/features/custom-page-block/mundus-data-collector/mundus-data-collector-contact.component.html)
 
 **Modificado:**
 ```html

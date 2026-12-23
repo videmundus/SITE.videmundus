@@ -12,7 +12,7 @@ Implementada otimização completa do componente `decision-making-in-the-field` 
 
 ## 🔧 Mudanças Realizadas
 
-### 1. **[decision-making-in-the-field.component.html](C:/Projetos/videmundus.Corp/videmundus.Site/src/app/features/custom-page-block/mundus-data-collector/decision-making-in-the-field.component.html)**
+### 1. **[decision-making-in-the-field.component.html](C:/Projetos/videmundus/SITE.videmundus/src/app/features/custom-page-block/mundus-data-collector/decision-making-in-the-field.component.html)**
 
 #### ✅ Antes:
 ```html
@@ -44,7 +44,7 @@ Implementada otimização completa do componente `decision-making-in-the-field` 
 
 ---
 
-### 2. **[decision-making-in-the-field.component.ts](C:/Projetos/videmundus.Corp/videmundus.Site/src/app/features/custom-page-block/mundus-data-collector/decision-making-in-the-field.component.ts)**
+### 2. **[decision-making-in-the-field.component.ts](C:/Projetos/videmundus/SITE.videmundus/src/app/features/custom-page-block/mundus-data-collector/decision-making-in-the-field.component.ts)**
 
 #### ✅ Antes:
 ```typescript
@@ -74,7 +74,7 @@ export class DecisionMakingInTheFieldComponent {
 
 ---
 
-### 3. **[decision-making-in-the-field.component.css](C:/Projetos/videmundus.Corp/videmundus.Site/src/app/features/custom-page-block/mundus-data-collector/decision-making-in-the-field.component.css)**
+### 3. **[decision-making-in-the-field.component.css](C:/Projetos/videmundus/SITE.videmundus/src/app/features/custom-page-block/mundus-data-collector/decision-making-in-the-field.component.css)**
 
 #### ⚡ Otimizações de Performance:
 
