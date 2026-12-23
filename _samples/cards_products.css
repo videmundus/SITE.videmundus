@@ -1,0 +1,76 @@
+.products{
+    background:#ffffff;
+    color:#111;
+    padding:120px 8vw;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.products-tag{
+    text-transform:uppercase;
+    letter-spacing:3px;
+    color:#888;
+}
+
+.products h2{
+    margin-top:12px;
+    font-size:clamp(
+        2rem,
+        4vw,
+        4rem
+    );
+    font-family:'Roboto', 'Arial', serif;
+}
+
+.products-intro{
+    margin-top:20px;
+    max-width:700px;
+    color:#555;
+}
+
+.cards{
+    display: flex;
+	flex-direction: column;
+    gap: 24px;
+    margin-top:60px;
+}
+
+.card{
+    display:flex;
+    align-items:center;
+    gap:30px;
+    padding:30px;
+    border-radius:18px;
+    background:#fafafa;
+    border:1px solid #ececec;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,.08);
+}
+
+.card-logo{
+    width:90px;
+    height:90px;
+    flex-shrink:0;
+    border-radius:12px;
+    background:#fff;
+    border:1px solid #ddd;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+
+
+@media(max-width:768px){
+    .card{
+        flex-direction:column;
+        text-align:center;
+    }
+}

@@ -1,0 +1,485 @@
+RESUMO TECNICO PARA RETOMADA DO PROJETO
+Videmundus.Site
+Data da inspecao: 2026-11-03
+
+===============================================================================
+1. OBJETIVO E ESCOPO DESTA ANALISE
+===============================================================================
+
+Este documento registra o estado observavel do workspace Angular, do nivel
+macro ate os arquivos de codigo, configuracao e recursos encontrados. O objetivo
+e permitir que uma nova etapa do projeto comece com uma referencia concreta do
+que existe, do que foi apenas iniciado e do que ainda depende de decisao ou de
+servicos externos.
+
+O objetivo geral abaixo e uma inferencia baseada em nomes de rotas, modelos e
+componentes. O workspace nao contem especificacao funcional completa nem o
+backend chamado pela aplicacao. Portanto, nao se deve considerar esta inferencia
+como confirmacao de todos os requisitos de negocio.
+
+Escopo observado:
+- Um workspace Angular e um projeto de aplicacao: videmundus.Site.
+- Codigo em src/, configuracoes na raiz, public/favicon.ico e material de apoio
+  em _docs/ e _videos/.
+- Build de producao e alvo de testes executados nesta analise.
+- Pastas geradas dist/, node_modules/ e .angular/ nao foram tratadas como codigo
+  fonte.
+
+===============================================================================
+2. VISAO MACRO E ESTADO ATUAL
+===============================================================================
+
+Objetivo aparente
+-----------------
+O projeto parece ser o frontend de um site corporativo/comercial da Videmundus,
+com paginas de produto montadas dinamicamente por slug. A rota inicial redireciona
+para /pages/mundus-security. O frontend consulta uma API em
+http://localhost:5000/api/pages/{slug}, recebe uma configuracao JSON e transforma
+uma lista de blocos em componentes Angular. O exemplo de conteudo visual esta
+orientado a seguranca digital, com textos de demonstracao sobre cobertura,
+latencia, incidentes e defesa.
+
+O que esta implementado
+-----------------------
+- Aplicacao Angular standalone com roteamento.
+- Carregamento lazy da tela de pagina customizada.
+- Modelo inicial para quatro tipos de bloco: hero-split, pain-points,
+  features-grid e business-pricing.
+- Componentes Angular para esses quatro blocos.
+- Consulta reativa a uma API de paginas por slug usando rxResource e HttpClient.
+- Configuracao de renderizacao no servidor (SSR) e hidratacao no navegador.
+- Estado visual de carregamento e um estado generico quando a pagina nao esta
+  disponivel.
+
+O que nao esta comprovado ou concluido
+--------------------------------------
+- Nao ha implementacao de API/backend neste workspace. O frontend pressupoe que
+  outro processo responda na porta 5000.
+- A tela raiz ainda inclui o template de boas-vindas gerado pelo Angular antes
+  do router-outlet.
+- Os templates usam classes utilitarias semelhantes a Tailwind, mas nao foi
+  encontrada dependencia/configuracao Tailwind e o CSS global esta vazio. O
+  bundle de estilos produzido no build tem 0 bytes.
+- Acoes dos botoes, dados comerciais reais, SEO dinamico, autenticacao,
+  dashboard, testes funcionais e tratamento detalhado de erros nao estao
+  concluidos.
+- O alvo de testes falha durante a inicializacao do Vitest e executa zero testes.
+
+Conclusao de prontidao
+----------------------
+O workspace esta em estado de prototipo/estrutura inicial, nao de site pronto
+para publicacao. O build de producao compila, mas isso nao valida a API, a
+aparencia final, o comportamento da rota no navegador nem o funcionamento do
+SSR com dados reais.
+
+===============================================================================
+3. ARQUITETURA E FLUXO IMPLEMENTADO
+===============================================================================
+
+Entrada do navegador:
+  src/main.ts -> src/app/app.config.ts -> App -> RouterOutlet
+
+Fluxo de pagina:
+  / -> redireciona para /pages/mundus-security
+  /pages/:slug -> carrega CustomPageShellComponent sob demanda
+  CustomPageShellComponent -> CustomPageService.getPage(slug)
+  CustomPageService -> GET http://localhost:5000/api/pages/{slug}
+  CustomPageConfig.blocks -> switch pelo tipo -> componente de bloco
+
+Tipos de bloco suportados:
+  hero-split       -> HeroSplitComponent
+  pain-points      -> PainPointsComponent
+  features-grid    -> FeaturesGridComponent
+  business-pricing -> BusinessPricingComponent
+
+Fluxo SSR:
+  src/main.server.ts inicializa a mesma aplicacao com app.config.server.ts.
+  src/server.ts usa Express e AngularNodeAppEngine para servir arquivos e
+  renderizar requisicoes. A rota pages/:slug e configurada para renderizacao no
+  servidor. O build observado informou "Prerendered 0 static routes".
+
+===============================================================================
+4. INVENTARIO TECNICO ARQUIVO POR ARQUIVO
+===============================================================================
+
+4.1 Inicializacao e aplicacao
+-----------------------------
+
+src/index.html
+  Documento HTML base. Define charset, viewport, titulo estatico
+  "VidemundusSite", favicon e app-root. O idioma declarado e ingles (en), embora
+  parte da interface esteja em portugues. O titulo ainda nao representa uma
+  pagina/produto especifico.
+
+src/main.ts
+  Ponto de entrada do navegador. Inicializa App com bootstrapApplication e
+  appConfig; erros de bootstrap sao enviados ao console.
+
+src/main.server.ts
+  Ponto de entrada SSR. Inicializa App com a configuracao de servidor e recebe
+  BootstrapContext do Angular SSR.
+
+src/server.ts
+  Servidor Express usado pelo Angular SSR. Serve arquivos estaticos de browser e
+  encaminha as demais requisicoes para AngularNodeAppEngine. Porta padrao 4000,
+  sobrescrita por PORT. O bloco de exemplo de API esta comentado: este arquivo
+  nao implementa o endpoint /api/pages.
+
+src/styles.css
+  Folha global praticamente vazia, contendo apenas comentario de scaffold. Nao
+  contem import de Tailwind nem regras globais da identidade visual.
+
+src/app/app.ts
+  Componente raiz standalone. Importa RouterOutlet e mantem um signal title com
+  o nome do projeto, usado pelo template padrao que ainda esta em app.html.
+
+src/app/app.html
+  Contem a pagina de boas-vindas padrao do Angular, com logo, links e redes
+  sociais de Angular, alem do router-outlet ao final. Como o conteudo padrao vem
+  antes da saida de rota, a navegacao nao substitui essa tela; a pagina comercial
+  pode aparecer abaixo dela. Este e um dos primeiros pontos a resolver ao
+  retomar a experiencia final.
+
+src/app/app.css
+  Arquivo vazio. Nao fornece estilos ao componente raiz.
+
+src/app/app.spec.ts
+  Teste gerado de scaffold. Verifica criacao do componente e o texto
+  "Hello, videmundus.Site". Nao cobre rota, carregamento de pagina, API, blocos
+  nem SSR. O teste nao chegou a executar durante a analise, pois o runner falhou
+  antes; quando o runner estiver funcionando, revisar tambem os providers de
+  Router necessarios ao componente raiz.
+
+4.2 Rotas e configuracao Angular
+---------------------------------
+
+src/app/app.routes.ts
+  Define redirecionamento da raiz para /pages/mundus-security e rota dinamica
+  /pages/:slug. A tela CustomPageShellComponent e importada por loadComponent,
+  permitindo carregamento lazy.
+
+src/app/app.routes.server.ts
+  Define pages/:slug para RenderMode.Server e demais caminhos para
+  RenderMode.Prerender. Apesar da regra, o build atual reportou zero rotas
+  estaticas pre-renderizadas.
+
+src/app/app.config.ts
+  Configuracao comum da aplicacao: listeners de erro do navegador, Router,
+  HttpClient e hidratacao no cliente. Durante esta analise foi corrigido o
+  registro ausente de provideHttpClient(), exigido pelo servico de paginas.
+
+src/app/app.config.server.ts
+  Combina appConfig com provideServerRendering e as rotas SSR. Mantem a mesma
+  configuracao da aplicacao no servidor.
+
+4.3 Modelo, servicos e organizacao core
+---------------------------------------
+
+src/app/core/models/custom-page-blocks.model.ts
+  Tipos de dados compartilhados pelos blocos e pela pagina: PageBlockType,
+  HeroSplitContent, PainPointsContent, FeaturesGridContent,
+  BusinessPricingContent, CustomPageBlock e CustomPageConfig. O campo content de
+  CustomPageBlock esta como any; isso reduz a verificacao estatica e permite
+  combinacoes invalidas entre type e content. CustomPageConfig inclui pageId,
+  status, meta e blocks, mas nao ha validacao em runtime da resposta HTTP.
+
+src/app/core/services/custom-page.service.ts
+  Servico singleton que cria rxResource e consulta a API por slug usando
+  HttpClient. URL esta hardcoded em localhost:5000. Isso funciona apenas se a API
+  estiver acessivel nesse host/porta; em navegador remoto e SSR, localhost aponta
+  para maquinas/contextos diferentes. O valor precisa ser configuravel por
+  ambiente/deploy. Tambem nao ha politicas de timeout, retry ou tratamento
+  explicito do erro HTTP.
+
+src/app/core/services/product.service.ts
+  Contem uma segunda implementacao de consulta de pagina, com classe chamada
+  PageService e comportamento praticamente igual a CustomPageService. Nao foi
+  encontrada referencia de uso dessa classe. A importacao do modelo apontava
+  para product-blocks.model.ts, inexistente; foi corrigida para
+  custom-page-blocks.model.ts para restabelecer a compilacao. Avaliar se este
+  arquivo deve ser removido, consolidado ou receber uma responsabilidade real.
+
+src/app/core/services/index.ts
+  Barrel que exporta somente custom-page.service.ts; nao exporta a classe do
+  product.service.ts.
+
+src/app/core/guards/index.ts
+  Barrel vazio. Nenhum guard implementado.
+
+src/app/core/interceptors/index.ts
+  Barrel vazio. Nenhum interceptor implementado.
+
+4.4 Funcionalidade de paginas customizadas
+------------------------------------------
+
+src/app/features/custom-page/custom-page-shell.component.ts
+  Container da pagina dinamica. Le slug da rota usando ActivatedRoute e toSignal,
+  chama CustomPageService, deriva pageConfig e importa os quatro componentes de
+  bloco. O slug capturado ao chamar getPage e passado como valor fixo; validar
+  navegacao entre slugs sem recriar a instancia, pois o recurso pode continuar
+  usando o primeiro slug.
+
+src/app/features/custom-page/custom-page-shell.component.html
+  Exibe skeleton durante carregamento, percorre config.blocks e seleciona o
+  componente por tipo. Ha fallback para tipo desconhecido e estado generico de
+  pagina indisponivel. O loop usa block.type como chave; duas ocorrencias do
+  mesmo tipo na mesma pagina podem produzir chaves repetidas. O erro HTTP nao e
+  apresentado de forma distinta de pagina sem configuracao.
+
+src/app/features/custom-page/index.ts
+  Barrel que exporta CustomPageShellComponent.
+
+src/app/features/auth/index.ts
+  Barrel vazio. Nao ha fluxo de autenticacao implementado neste workspace.
+
+src/app/features/dashboard/index.ts
+  Barrel vazio. Nao ha dashboard implementado neste workspace.
+
+4.5 Componentes compartilhados de blocos
+----------------------------------------
+
+src/app/shared/components/page-blocks/index.ts
+  Reexporta os modelos de pagina e os quatro componentes de bloco. Nao foi
+  identificado uso necessario desse barrel no fluxo principal.
+
+src/app/shared/components/page-blocks/hero-split.component.ts
+  Componente standalone com input required tipado como HeroSplitContent.
+
+src/app/shared/components/page-blocks/hero-split.component.html
+  Hero em duas colunas com badge, titulo, subtitulo e dois botoes. O painel da
+  direita contem metricas e barras ilustrativas fixas. Os botoes nao possuem
+  links, eventos ou outputs; os dados do painel nao vem da API.
+
+src/app/shared/components/page-blocks/pain-points.component.ts
+  Componente standalone com input required PainPointsContent.
+
+src/app/shared/components/page-blocks/pain-points.component.html
+  Secao de problemas com titulo e lista de itens renderizada por @for. Usa
+  conteudo recebido da configuracao da pagina.
+
+src/app/shared/components/page-blocks/features-grid.component.ts
+  Componente standalone com input required FeaturesGridContent.
+
+src/app/shared/components/page-blocks/features-grid.component.html
+  Grade de funcionalidades/cards, com titulo e texto por card. Conteudo vem do
+  modelo da pagina; icones/indices sao apenas apresentacao.
+
+src/app/shared/components/page-blocks/business-pricing.component.ts
+  Componente standalone com input required BusinessPricingContent.
+
+src/app/shared/components/page-blocks/business-pricing.component.html
+  Grade de opcoes comerciais com nome, publico alvo e beneficio. Nao apresenta
+  preco numerico, contato, CTA de conversao ou integracao de compra; "Flexible
+  plans" e texto fixo.
+
+Observacao visual aplicavel aos quatro templates:
+  As classes parecem ser utilitarios Tailwind. O package.json nao declara
+  Tailwind, nao ha configuracao correspondente na raiz e styles.css nao importa
+  esse pipeline. O build gerou CSS com tamanho 0 bytes. E necessario configurar
+  e validar o pipeline de estilo ou substituir as classes por CSS existente
+  antes de avaliar o design no navegador.
+
+4.6 Arquivos de configuracao e documentacao da raiz
+--------------------------------------------------
+
+AGENTS.md
+  Regras locais de desenvolvimento Angular/TypeScript e acessibilidade. Define
+  uso de standalone, signals, inputs/outputs funcionais, control flow moderno,
+  tipos estritos e requisitos WCAG/axe.
+
+angular.json
+  Um projeto de aplicacao chamado videmundus.Site. Builder
+  @angular/build:application, estilos src/styles.css, assets de public/, entrada
+  browser src/main.ts, entrada server src/main.server.ts e SSR src/server.ts.
+  Build production habilita hashing e limites de bundle. Alvos: build, serve e
+  test.
+
+package.json
+  Scripts: start (ng serve), build (ng build), watch, test (ng test) e serve SSR.
+  Dependencias principais Angular 22.2.x, TypeScript ~6.0.2, RxJS 7.8, Express
+  5.1, Vitest 4.x e jsdom. O package.json nao define lint nem e2e.
+
+package-lock.json
+  Lockfile npm v3. Registra dependencias Angular 22.2.x e ferramentas de build.
+  Preservar e usar npm ci para reinstalacao reproduzivel.
+
+README.md
+  Instrucoes genericas geradas pelo Angular CLI. Informa CLI 22.1.4, enquanto o
+  workspace/lockfile estao em 22.2.x. Documentacao de e2e e generica e nao ha
+  alvo e2e configurado no angular.json. Atualizar este README quando os scripts e
+  fluxo de desenvolvimento forem confirmados.
+
+tsconfig.json
+  Configuracao TypeScript base e referencias aos projetos app/spec. Ativa varias
+  verificacoes estritas, embora nao declare "strict": true globalmente.
+
+tsconfig.app.json
+  Configuracao da aplicacao; inclui src/**/*.ts e exclui arquivos spec.
+
+tsconfig.spec.json
+  Configuracao de testes; inclui tipos globais do Vitest e arquivos spec.
+
+.editorconfig
+  Define UTF-8, espacos de dois, nova linha final e convencoes por extensao.
+
+.prettierrc
+  Define largura de linha 100, aspas simples e parser Angular para HTML.
+
+.gitignore
+  Ignora build, node_modules, cache Angular, saida e arquivos comuns de IDE.
+
+.vscode/tasks.json
+  Tarefas npm start e npm test em background. O matcher do teste usa padrao de
+  build; revisar se os diagnosticos e encerramento da tarefa funcionam com Vitest.
+
+.vscode/launch.json
+  Configuracoes para iniciar ng serve e depurar testes no Chrome em
+  localhost:9876/debug.html. A URL de teste e tipica de Karma e pode nao ser
+  apropriada ao runner Vitest configurado.
+
+.vscode/extensions.json
+  Recomenda a extensao Angular Language Service.
+
+.vscode/mcp.json
+  Configura o servidor MCP da Angular CLI via npx.
+
+.gemini/GEMINI.md
+  Repete as convencoes Angular/TypeScript e os requisitos de acessibilidade
+  registrados em AGENTS.md. Nao descreve requisitos de negocio adicionais.
+
+.gemini/settings.json
+  Configura novamente o servidor MCP angular-cli via npx; funcionalidade
+  semelhante a .vscode/mcp.json.
+
+public/favicon.ico
+  Unico asset publico identificado. A configuracao em angular.json inclui os
+  arquivos da pasta public. Nao foram encontrados logos/fotos de produto na
+  aplicacao.
+
+4.7 Materiais fora do codigo executavel
+---------------------------------------
+
+_docs/HistoricoPrompts.docx
+  Documento de historico existente. Nao foi usado como especificacao funcional
+  nesta leitura do codigo; vale revisa-lo junto aos responsaveis para recuperar
+  decisoes e requisitos anteriores.
+
+_videos/
+  Contem arquivos de backup Blender .blend1 e diretorios de fontes DejaVu e
+  Roboto. Nao sao incluidos como assets da aplicacao pela configuracao atual
+  (que copia public/). Validar se sao materiais de producao, referencias ou
+  arquivos historicos. Nenhuma fonte desses diretorios esta ligada ao CSS atual.
+
+===============================================================================
+5. CORRECOES REALIZADAS E VALIDACAO
+===============================================================================
+
+Correcoes aplicadas antes de gerar este relatorio:
+1. src/app/core/services/product.service.ts: importava modelo de um caminho que
+   nao existe. O caminho foi corrigido para custom-page-blocks.model.ts.
+2. src/app/app.config.ts: faltava provideHttpClient(), apesar de o servico de
+   paginas injetar HttpClient. O provider foi registrado na configuracao global.
+
+Validacao executada:
+- Angular CLI identificou Angular major 22 e um unico projeto de aplicacao.
+- Build production: PASSOU depois das correcoes. Bundles de navegador iniciais
+  totalizaram aproximadamente 282 kB sem compressao; chunk lazy da pagina cerca
+  de 14 kB. O servidor SSR foi gerado. CSS inicial: 0 bytes. Rotas prerenderizadas:
+  0.
+- Testes: FALHARAM antes de executar qualquer teste. Vitest informou que nao
+  encontrou o runner; resultado: 1 suite falha, 0 testes executados. O aviso
+  informa tambem que a opcao headless foi ignorada porque nao ha browsers
+  configurados. Nao se conclui que a suite de aplicacao passa.
+
+Estado da versao Angular:
+- Workspace e lockfile estao em Angular 22.2.x, com TypeScript ~6.0.2.
+- README ainda cita Angular CLI 22.1.4.
+- Nao foi feita atualizacao de framework/dependencias: a evidencia local mostra
+  Angular 22.2.x e nao foi estabelecida uma necessidade de upgrade. A falha de
+  testes deve ser investigada como problema de configuracao/compatibilidade do
+  runner, sem atualizar Angular ou Vitest por tentativa.
+
+===============================================================================
+6. PENDENCIAS PRIORIZADAS PARA RETOMADA
+===============================================================================
+
+P0 - Necessario para validar o produto
+1. Recuperar/identificar a API que deveria responder em localhost:5000 e
+   confirmar contrato, autenticacao, CORS, dados de paginas e ambiente de deploy.
+   Se o backend estiver em outro repositorio, registrar sua localizacao e como
+   executa-lo.
+2. Corrigir o alvo de testes: investigar a inicializacao do Vitest com o builder
+   @angular/build:unit-test; depois executar os testes de fato. Atualizar
+   app.spec.ts para cobrir a aplicacao pretendida e fornecer Router/providers
+   necessarios.
+3. Configurar o processamento de Tailwind (ou decidir outra estrategia CSS) e
+   confirmar que o build gera estilos e que o resultado visual funciona em
+   desktop/mobile.
+4. Remover/substituir o conteudo de scaffold de app.html para que a rota seja a
+   experiencia primaria, depois definir titulo, idioma e identidade oficial.
+
+P1 - Necessario para operacao confiavel
+5. Mover a URL da API para configuracao por ambiente e definir URL distinta para
+   navegador, SSR, desenvolvimento e producao. Evitar localhost hardcoded no
+   bundle publicado.
+6. Validar o fluxo SSR com backend acessivel no servidor; definir estrategia de
+   erro/timeouts para API fora do ar e verificar hidratacao sem requisicoes
+   duplicadas ou divergencia de conteudo.
+7. Aplicar config.meta.title e config.meta.description ao documento e decidir
+   metadados canonicos/robots/Open Graph por pagina.
+8. Definir o comportamento dos CTAs e substituir metricas demonstrativas por
+   dados reais ou por uma ilustracao explicitamente aprovada.
+9. Resolver servicos duplicados: manter CustomPageService como fonte unica ou
+   atribuir funcao clara/remover PageService em product.service.ts.
+10. Corrigir navegacao reativa de slug e chave dos blocos para suportar repeticao
+    do mesmo tipo na pagina.
+
+P2 - Qualidade e manutencao
+11. Trocar any por um modelo discriminado que relacione cada PageBlockType ao
+    respectivo tipo de content; validar JSON de API em runtime.
+12. Definir estados diferenciados de erro HTTP, pagina inexistente, pagina
+    inativa/status e resposta invalida.
+13. Revisar acessibilidade dos templates (hierarquia de headings, nomes e
+    operacao de botoes, contraste, teclado e axe/WCAG AA).
+14. Atualizar README e tarefas/launch do VS Code para os comandos e runner reais.
+15. Confirmar se auth, dashboard, guards e interceptors fazem parte do escopo.
+    Hoje sao apenas pastas/barrels sem implementacao.
+16. Confirmar o destino de _videos/ e _docs/HistoricoPrompts.docx; nao assumir
+    que fontes ou arquivos Blender sejam assets ativos do site.
+
+===============================================================================
+7. SEQUENCIA SUGERIDA DE TRABALHO
+===============================================================================
+
+1. Alinhar requisitos e recuperar o historico de decisoes, incluindo o documento
+   _docs/HistoricoPrompts.docx, designs aprovados e eventual repositorio backend.
+2. Fazer a API funcionar localmente e documentar o contrato real da resposta
+   CustomPageConfig; escolher estrategia de URL/configuracao por ambiente.
+3. Corrigir o runner de testes e criar testes de servico, renderer de blocos e
+   estados de loading/erro.
+4. Substituir a pagina de scaffold e configurar o pipeline visual real.
+5. Conectar e validar a rota /pages/mundus-security end-to-end, com dados reais,
+   comportamento de CTAs, estilos, responsividade e acessibilidade.
+6. Validar SSR/hidratacao em ambiente semelhante a producao e aplicar metadata.
+7. Executar npm ci, npm test, npm run build e uma verificacao manual/browser
+   contra backend; registrar resultados antes de publicar.
+
+Comandos ja declarados no projeto:
+  npm ci
+  npm start
+  npm test
+  npm run build
+  npm run serve:ssr:videmundus.Site
+
+===============================================================================
+8. LIMITES E OBSERVACOES FINAIS
+===============================================================================
+
+Esta analise descreve o conteudo presente no workspace e os resultados das
+verificacoes executadas. Nao valida o backend, o ambiente de producao, dominio,
+conteudo comercial, design aprovado ou historico externo. O build bem-sucedido
+significa que a aplicacao compila; nao significa que o site esteja pronto para
+uso final. A principal decisao para a retomada e localizar o contrato/API e
+confirmar o escopo do site antes de expandir as features vazias.
+
+FIM DO RELATORIO

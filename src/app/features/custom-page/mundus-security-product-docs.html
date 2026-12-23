@@ -1,0 +1,250 @@
+<app-fullscreen-menu />
+
+<div class="docs-layout">
+  <!-- Barra Lateral Esquerda -->
+  <aside class="docs-sidebar" aria-label="Navegação da documentação">
+    <div class="sidebar-header">
+      <span class="sidebar-product">MUNDUS SECURITY</span>
+      <span class="sidebar-version">v1.0</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      @for (group of navGroups; track group.group) {
+        <div class="nav-group">
+          <span class="nav-group-title">{{ group.group }}</span>
+          <ul class="nav-list">
+            @for (item of group.items; track item.id) {
+              <li>
+                <button
+                  type="button"
+                  class="nav-item"
+                  [class.is-active]="activeSection() === item.id"
+                  (click)="scrollToSection(item.id)">
+                  
+                  <!-- Ícones SVG Monocromáticos Minimalistas (16px) -->
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    @switch (item.icon) {
+                      @case ('overview') { 
+                        <rect x="3" y="3" width="7" height="7" rx="1"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1"/> 
+                      }
+                      @case ('concepts') { 
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                        <polyline points="2 17 12 22 22 17"/>
+                        <polyline points="2 12 12 17 22 12"/> 
+                      }
+                      @case ('code') { 
+                        <polyline points="16 18 22 12 16 6"/>
+                        <polyline points="8 6 2 12 8 18"/> 
+                      }
+                      @case ('architecture') { 
+                        <circle cx="18" cy="5" r="3"/>
+                        <circle cx="6" cy="12" r="3"/>
+                        <circle cx="18" cy="19" r="3"/>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/> 
+                      }
+                      @case ('shield') { 
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/> }
+                      @case ('api') { 
+                        <rect x="2" y="3" width="20" height="14" rx="2"/>
+                        <line x1="8" y1="21" x2="16" y2="21"/>
+                        <line x1="12" y1="17" x2="12" y2="21"/> 
+                      }
+                      @case ('faq') { 
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/> 
+                      }
+                    }
+                  </svg>
+                  <span>{{ item.label }}</span>
+                </button>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </nav>
+  </aside>
+
+  <!-- Conteúdo Principal à Direita -->
+  <main class="docs-content">
+    @if (pageResource.isLoading()) {
+      <p class="docs-status" role="status">Carregando documentação técnica...</p>
+    } @else if (pageResource.error()) {
+      <p class="docs-status" role="alert">Não foi possível carregar a documentação.</p>
+    } @else if (pageResource.hasValue()) {
+
+      <!-- 1. VISÃO GERAL (3 Pilares + Cards Grafite Vivo) -->
+      @if (overview(); as content) {
+        <section id="visao-geral" class="doc-section">
+          <div class="section-eyebrow-row">
+            <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+            </svg>
+            <span class="doc-badge">{{ content.badge }}</span>
+          </div>
+
+          <h1 class="doc-h1">{{ content.headline }}</h1>
+          <p class="doc-lead">{{ content.subheadline }}</p>
+
+          <!-- Os 3 Pilares: O que é? O que resolve? Como integra? -->
+          @if (content.pillars; as pillars) {
+            <div class="pillars-grid">
+              @for (pillar of pillars; track pillar.question) {
+                <article class="pillar-card">
+                  <h2 class="pillar-question">{{ pillar.question }}</h2>
+                  <p class="pillar-answer">{{ pillar.answer }}</p>
+                </article>
+              }
+            </div>
+          }
+
+          <!-- Cards de Destaque em Cinza Grafite Vivo -->
+          @if (content.metrics; as metrics) {
+            <div class="metrics-strip">
+              @for (m of metrics; track m.label) {
+                <div class="metric-box graphite-card">
+                  <span class="metric-label">{{ m.label }}</span>
+                  <strong class="metric-value">{{ m.value }}</strong>
+                </div>
+              }
+            </div>
+          }
+        </section>
+      }
+
+      <!-- 2. CONCEITOS FUNDAMENTAIS -->
+      @if (concepts(); as content) {
+        <section id="conceitos" class="doc-section">
+          <div class="section-eyebrow-row">
+            <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+            </svg>
+            <span class="doc-badge">{{ content.title }}</span>
+          </div>
+
+          <h2 class="doc-h2-title">{{ content.subtitle }}</h2>
+          @if (content.description; as desc) {
+            <p class="doc-p">{{ desc }}</p>
+          }
+          <div class="concepts-grid">
+            @for (item of content.features; track item.title) {
+              <article class="concept-card">
+                <span class="concept-tag">{{ item.tag }}</span>
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.text }}</p>
+              </article>
+            }
+          </div>
+        </section>
+      }
+
+      <!-- 3. PRIMEIRA INTEGRAÇÃO (Com Code Snippets Reais) -->
+      @if (quickstart(); as content) {
+        <section id="primeira-integracao" class="doc-section">
+          <div class="section-eyebrow-row">
+            <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+            </svg>
+            <span class="doc-badge">{{ content.title }}</span>
+          </div>
+
+          <h2 class="doc-h2-title">{{ content.subtitle }}</h2>
+          @if (content.description; as desc) {
+            <p class="doc-p">{{ desc }}</p>
+          }
+          <div class="steps-stack">
+            @for (step of content.steps; track step.id) {
+              <div class="step-row">
+                <span class="step-num">{{ step.id }}</span>
+                <div class="step-body">
+                  <h3>{{ step.name }}</h3>
+                  <p>{{ step.description }}</p>
+
+                  @if (step.codeSnippet; as code) {
+                    <div class="code-terminal">
+                      <div class="terminal-bar">
+                        <span class="terminal-lang">{{ step.language || 'csharp' }}</span>
+                        <button
+                          type="button"
+                          class="copy-btn"
+                          (click)="copySnippet(step.id, code)">
+                          {{ copiedStepId() === step.id ? 'Copiado!' : 'Copiar' }}
+                        </button>
+                      </div>
+                      <pre class="terminal-pre"><code>{{ code }}</code></pre>
+                    </div>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </section>
+      }
+
+      <!-- 4. ARQUITETURA & FLUXOS (Diagrama M2M + Matriz) -->
+      @if (architecture(); as content) {
+        <section id="arquitetura" class="doc-section">
+          <app-docs-architecture [content]="content" />
+        </section>
+      }
+
+      <!-- 5. CONTROLES DE SEGURANÇA DA PLATAFORMA -->
+      @if (securityControls(); as content) {
+        <section id="controles-seguranca" class="doc-section">
+          <div class="section-eyebrow-row">
+            <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span class="doc-badge">{{ content.title }}</span>
+          </div>
+
+          <h2 class="doc-h2-title">{{ content.subtitle }}</h2>
+          <div class="security-controls-list">
+            @for (point of content.points; track point) {
+              <div class="security-control-card">
+                <svg class="check-shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>
+                </svg>
+                <p>{{ point }}</p>
+              </div>
+            }
+          </div>
+        </section>
+      }
+
+      <!-- 6. API REFERENCE & SDK -->
+      @if (apiReference(); as content) {
+        <section id="api-reference" class="doc-section">
+          <div class="section-eyebrow-row">
+            <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+            <span class="doc-badge">{{ content.title }}</span>
+          </div>
+
+          <h2 class="doc-h2-title">{{ content.subtitle }}</h2>
+          <div class="concepts-grid">
+            @for (item of content.features; track item.title) {
+              <article class="concept-card">
+                <span class="concept-tag">{{ item.tag }}</span>
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.text }}</p>
+              </article>
+            }
+          </div>
+        </section>
+      }
+
+      <!-- 7. FAQ TÉCNICO -->
+      @if (faq(); as content) {
+        <section id="faq-tecnico" class="doc-section">
+          <app-docs-faq [content]="content" />
+        </section>
+      }
+    }
+

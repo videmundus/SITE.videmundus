@@ -1,0 +1,16 @@
+<section class="block-section synergy-section">
+  <div class="block-container synergy-layout">
+    <div class="synergy-headlines">
+      <h2 class="section-title-xl">{{ content().title }}</h2>
+      @if (content().subtitle) {
+        <p class="synergy-subtitle">{{ content().subtitle }}</p>
+      }
+    </div>
+
+    @if (content().description) {
+      <div class="synergy-body">
+        <p class="synergy-description">{{ content().description }}</p>
+      </div>
+    }
+  </div>
+</section>

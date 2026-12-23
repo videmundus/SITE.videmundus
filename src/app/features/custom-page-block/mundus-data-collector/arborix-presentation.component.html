@@ -1,0 +1,29 @@
+<section class="section-easter-egg">
+  <div class="container">
+    <aside class="easter-egg-frame">
+      <!-- Coluna da esquerda: Textos do arborix -->
+      <div class="easter-egg-content">
+        <header class="easter-egg-header">
+          <span class="easter-egg-brand">{{ content().title }}</span>
+          @if (content().subtitle) {
+            <span class="easter-egg-tag">{{ content().subtitle }}</span>
+          }
+        </header>
+
+        @if (content().description) {
+          <p class="easter-egg-body">{{ content().description }}</p>
+        }
+      </div>
+
+      <!-- Coluna da direita: Logotipo circular do arborix na altura das linhas de texto -->
+      <div class="easter-egg-media">
+        <img
+          src="images/logo.ARBORIX.png"
+          alt="arborix"
+          class="arborix-logo"
+          loading="lazy"
+        />
+      </div>
+    </aside>
+  </div>
+</section>

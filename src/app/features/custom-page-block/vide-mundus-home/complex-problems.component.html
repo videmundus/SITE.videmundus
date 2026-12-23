@@ -1,0 +1,47 @@
+<section class="problems-section">
+  <div class="problems-container">
+
+    <header class="problems-header">
+      <h2 class="problems-title">{{ content()?.title }}</h2>
+      <div class="problems-image-row">
+        <img
+          ngSrc="/images/complex.geometric.shape.png"
+          width="1899"
+          height="2362"
+          alt=""
+          class="problems-image">
+      </div>
+      @if (content().subtitle; as subtitle) {
+        <p class="problems-subtitle">{{ subtitle }}</p>
+      }
+      @if (content().description; as description) {
+        <p class="problems-header-description">{{ description }}</p>
+      }
+    </header>
+
+    <!-- O Fluxo Visual Linear (Setinhas e Linhas) -->
+    <div class="flow-timeline">
+      @for (step of content()?.steps; track step.id; let last = $last) {
+        <div class="flow-node">
+          <div class="node-card">
+            <span class="node-id">NÍVEL {{ step.id }}</span>
+            <h3 class="node-name">{{ step.name }}</h3>
+            @if (step.description; as description) {
+              <p class="node-desc">{{ description }}</p>
+            }
+          </div>
+
+          <!-- Desenha a linha de conexão com a setinha, exceto no último item -->
+          @if (!last) {
+            <div class="flow-connector" aria-hidden="true">
+              <svg class="connector-arrow" viewBox="0 0 32 16" focusable="false">
+                <path d="M1 8h29M22 1l8 7-8 7" />
+              </svg>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+  </div>
+</section>

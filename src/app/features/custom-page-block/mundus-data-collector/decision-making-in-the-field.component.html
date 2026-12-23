@@ -1,0 +1,30 @@
+<section class="section-origin">
+  <div class="container narrow-container">
+    <h2 class="section-title">{{ content().title }}</h2>
+    <div class="editorial-paragraphs">
+      @for (line of content().items; track $index) {
+        <p [class.short-cadence]="line.length < 35">{{ line }}</p>
+      }
+    </div>
+  </div>
+
+  @if (correctedImagePath()) {
+    <div class="full-width-media">
+      <img
+        [src]="correctedImagePath()"
+        [alt]="content().title || 'Imagem em alta qualidade'"
+        loading="eager"
+        [class.bw-high-contrast]="content().imageTreatment?.grayscale !== false"
+        (error)="onImageError($event)"
+      />
+      <span style="display: none;">DEBUG: {{ correctedImagePath() }}</span>
+      @if (content().imageTreatment?.darkOverlay !== false) {
+        <div class="media-dark-overlay"></div>
+      }
+    </div>
+  } @else {
+    <div style="padding: 20px; color: #999; text-align: center;">
+      ⚠️ Debug: fullWidthImage não está definido
+    </div>
+  }
+</section>

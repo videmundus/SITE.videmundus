@@ -1,0 +1,29 @@
+<div class="support-layout">
+  <header class="support-topbar">
+    <div class="brand">
+      <a routerLink="/pages/vide-mundus-home" class="brand-link">vide mundus</a>
+      <span class="badge">Suporte &amp; Portal</span>
+    </div>
+
+    <div class="user-actions">
+      @if (authService.userEmail(); as email) {
+        <span class="user-email">{{ email }}</span>
+      }
+      <button type="button" class="btn-logout" (click)="logout()">Sair</button>
+    </div>
+  </header>
+
+  <div class="support-body">
+    <nav class="support-sidebar" aria-label="Navegação do Suporte">
+      <a routerLink="dashboard" routerLinkActive="active">Visão Geral</a>
+      <a routerLink="reports" routerLinkActive="active">Logs de Usuários</a>
+      <a routerLink="profile" routerLinkActive="active">Meus Dados</a>
+      <a routerLink="tickets" routerLinkActive="active">Atendimento</a>
+      <a routerLink="settings" routerLinkActive="active">Configurações</a>
+    </nav>
+
+    <main class="support-content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

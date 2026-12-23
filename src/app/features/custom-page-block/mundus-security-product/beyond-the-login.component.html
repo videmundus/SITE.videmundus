@@ -1,0 +1,17 @@
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">{{ content().title }}</p>
+    @if (content().subtitle; as subtitle) { <h2>{{ subtitle }}</h2> }
+    @if (description(); as text) { <p class="lead description">{{ text }}</p> }
+    <div class="cards">
+      @for (feature of content().features; track $index) {
+        <article class="card">
+          @if (feature.tag; as tag) { <span class="tag">{{ tag }}</span> }
+          @if (feature.image; as image) { <img [src]="image" alt="" width="80" height="80" /> }
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.text }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

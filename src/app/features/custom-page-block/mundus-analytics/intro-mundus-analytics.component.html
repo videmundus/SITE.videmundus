@@ -1,0 +1,41 @@
+<section class="block-section hero-section">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+
+  <div class="block-container hero-inner">
+    <div>
+      <span class="badge">{{ content().badge }}</span>
+
+      <h1 class="hero-headline">
+        @for (line of headlineLines(); track $index) {
+          <span class="headline-line" [class.highlight]="$last">{{ line }}</span>
+          @if (!$last) {
+            <div style="height: 2.5rem;"></div>
+          }
+        }
+      </h1>
+
+      <p class="hero-subheadline">{{ content().subheadline }}</p>
+    </div>
+
+    <div class="actions">
+      <div class="action-buttons">
+        @if (content().primaryCta) {
+          <button
+                type="button"
+                class="learn-more-link"
+                (click)="letsTalkOverlay.open({
+                  subtitle: 'Vamos conversar sobre como aplicar mundus analytics na sua operação.'
+                })"
+          >
+            {{ content().primaryCta }}
+          </button>          
+        }
+        @if (content().secondaryCta) {
+          <button (click)="navigateToCaseStudy()" class="btn-secondary">
+            {{ content().secondaryCta }}
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,10 @@
+<section class="section">
+  <div class="container">
+    <h2 class="eyebrow">{{ content().title }}</h2>
+    <div class="items">
+      @for (item of content().items; track $index) {
+        <div class="item"><p [innerHTML]="item"></p></div>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,106 @@
+<section class="profile-section">
+    <header class="section-header">
+        <span class="eyebrow">CONTA &amp; SEGURANÇA</span>
+        <h1>Meus Dados</h1>
+        <p class="subtitle">
+            Gerencie suas credenciais de acesso ao ecossistema vide mundus.
+        </p>
+    </header>
+
+    <div class="card">
+        <div class="account-row">
+            <span class="label">E-mail autenticado</span>
+            <strong class="value">{{ authService.userEmail() }}</strong>
+        </div>
+
+        <div class="divider"></div>
+
+        <h2>Alterar senha de acesso</h2>
+
+        @if (errorMessage(); as error) {
+            <div class="alert alert-error" role="alert">{{ error }}</div>
+        }
+
+        @if (successMessage(); as success) {
+            <div class="alert alert-success" role="status">{{ success }}</div>
+        }
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" class="password-form" novalidate>
+            <div class="field-group">
+            <label for="current-password">Senha atual</label>
+            <div class="password-wrapper">
+                <input
+                id="current-password"
+                [type]="showCurrentPassword() ? 'text' : 'password'"
+                formControlName="currentPassword"
+                autocomplete="current-password"
+                placeholder="Digite sua senha atual"
+                />
+                <button
+                type="button"
+                class="toggle-visibility"
+                (click)="showCurrentPassword.set(!showCurrentPassword())"
+                >
+                {{ showCurrentPassword() ? 'Ocultar' : 'Mostrar' }}
+                </button>
+            </div>
+            @if (form.controls.currentPassword.touched && form.controls.currentPassword.invalid) {
+                <span class="field-error">Informe sua senha atual.</span>
+            }
+            </div>
+
+            <div class="field-group">
+            <label for="new-password">Nova senha</label>
+            <div class="password-wrapper">
+                <input
+                id="new-password"
+                [type]="showNewPassword() ? 'text' : 'password'"
+                formControlName="newPassword"
+                autocomplete="new-password"
+                placeholder="Digite a nova senha"
+                />
+                <button
+                type="button"
+                class="toggle-visibility"
+                (click)="showNewPassword.set(!showNewPassword())"
+                >
+                {{ showNewPassword() ? 'Ocultar' : 'Mostrar' }}
+                </button>
+            </div>
+            @if (form.controls.newPassword.touched && form.controls.newPassword.invalid) {
+                <span class="field-error">Informe a nova senha.</span>
+            }
+            </div>
+
+            <div class="field-group">
+                <label for="confirm-new-password">Confirmar nova senha</label>
+                <div class="password-wrapper">
+                    <input
+                        id="confirm-new-password"
+                        [type]="showConfirmNewPassword() ? 'text' : 'password'"
+                        formControlName="confirmNewPassword"
+                        autocomplete="new-password"
+                        placeholder="Repita a nova senha"
+                    />
+                    <button
+                    type="button"
+                    class="toggle-visibility"
+                    (click)="showConfirmNewPassword.set(!showConfirmNewPassword())"
+                    >
+                        {{ showConfirmNewPassword() ? 'Ocultar' : 'Mostrar' }}
+                    </button>
+                </div>
+                @if (form.controls.confirmNewPassword.touched && form.controls.confirmNewPassword.invalid) {
+                    <span class="field-error">Confirme a nova senha.</span>
+                }
+                @if (form.controls.confirmNewPassword.touched && form.hasError('passwordMismatch')) {
+                    <span class="field-error">As senhas informadas não coincidem.</span>
+                }
+            </div>
+
+            <button type="submit" class="btn-primary" [disabled]="isSubmitting()">
+                {{ isSubmitting() ? 'Atualizando senha...' : 'Atualizar senha' }}
+            </button>
+        </form>
+    </div>
+</section>

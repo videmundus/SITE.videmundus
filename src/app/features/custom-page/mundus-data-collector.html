@@ -1,0 +1,49 @@
+<app-fullscreen-menu></app-fullscreen-menu>
+
+<main class="collector-page">
+  @if (pageResource.isLoading()) {
+    <section class="state-container">
+      <div class="loading-pulse"></div>
+    </section>
+  } @else if (pageResource.error()) {
+    <section class="state-container">
+      <p class="error-text">Não foi possível carregar o conteúdo desta página no momento.</p>
+    </section>
+  } @else if (pageConfig()) {
+    @if (heroContent(); as content) {
+      <app-intro-mundus-data-collector [content]="content" />
+    }
+
+    @if (originStoryContent(); as content) {
+      <app-decision-making-in-the-field [content]="content" />
+    }
+
+    @if (animatedFlowContent(); as content) {
+      <app-from-field-to-decision [content]="content" />
+    }
+
+    @if (featuresGridContent(); as content) {
+      <app-real-operations-capabilities [content]="content" />
+    }
+
+    @if (remoteRealityContent(); as content) {
+      <app-application-for-remote-reality [content]="content" />
+    }
+
+    @if (applicationsContent(); as content) {
+      <app-mundus-data-collector-applications [content]="content" />
+    }
+
+    @if (arborixEasterEggContent(); as content) {
+      <app-arborix-presentation [content]="content" />
+    }
+
+    @if (fieldExperienceContent(); as content) {
+      <app-field-experience [content]="content" />
+    }
+
+    @if (contactContent(); as content) {
+      <app-mundus-data-collector-contact [content]="content" />
+    }
+  }
+</main>

@@ -1,0 +1,16 @@
+<section class="section">
+  <div class="container layout">
+    <div class="desktop-image" [style.width.px]="desktopImageWidth()">
+      <img ngSrc="images/icon.GOVERNANCE.png" width="208" height="360" alt="" />
+    </div>
+    <div #textContent class="content">
+      <p class="eyebrow">mundus security</p>
+      <h2>{{ content().title }}</h2>
+      <img class="mobile-image" ngSrc="images/icon.GOVERNANCE.SMALL.png" width="1200" height="1200" alt="" />
+      @if (content().subtitle; as subtitle) { <p class="lead">{{ subtitle }}</p> }
+      <ul class="lead">
+        @for (point of content().points; track $index) { <li [innerHTML]="point"></li> }
+      </ul>
+    </div>
+  </div>
+</section>

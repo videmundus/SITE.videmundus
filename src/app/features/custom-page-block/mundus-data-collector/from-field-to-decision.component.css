@@ -1,0 +1,324 @@
+.section-flow {
+  min-height: 65vh;
+  padding: clamp(80px, 10vh, 120px) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #FAFAFA;
+  color: #181818;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.flow-header {
+  max-width: 780px;
+  margin-bottom: clamp(40px, 6vh, 64px);
+}
+
+.section-title {
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin: 0 0 20px;
+}
+
+.section-subtitle {
+  font-size: clamp(0.8rem, 2.1vw, 1.5rem);
+  line-height: 1.55;
+  margin: 0 0 14px;
+  opacity: 0.9;
+}
+
+.section-description {
+  font-size: clamp(0.8rem, 1.8vw, 1.35rem);
+  line-height: 1.7;
+  margin: 0;
+  opacity: 0.72;
+}
+
+/* =========================================================================
+   PALCO PRETO ESTILO LINEAR (FUNDO PRETO + GRID SUTIL + ÍCONES LUMINOSOS)
+   ========================================================================= */
+.linear-flow-stage {
+  position: relative;
+  padding: clamp(36px, 6vh, 64px) clamp(24px, 4vw, 48px);
+  border-radius: 16px;
+  background-color: #030304;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.linear-ambient-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(circle at 50% 50%, black 35%, transparent 85%);
+  pointer-events: none;
+}
+
+.flow-track {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.flow-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  min-width: 112px;
+  z-index: 2;
+}
+
+.node-icon-shell {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  animation: nodeActivate 3.6s ease-in-out infinite;
+  animation-delay: var(--node-delay, 0s);
+}
+
+.node-halo {
+  position: absolute;
+  inset: -4px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  opacity: 0;
+  animation: haloPulse 3.6s ease-out infinite;
+  animation-delay: var(--node-delay, 0s);
+  pointer-events: none;
+}
+
+.linear-icon {
+  width: 24px;
+  height: 24px;
+  color: #f4f4f5;
+}
+
+.custom-node-img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.node-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.node-step {
+  font-family: monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.node-label {
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #e4e4e7;
+  text-align: center;
+}
+
+/* =========================================================================
+   LINHA DE CONEXÃO E PULSO LUMINOSO
+   ========================================================================= */
+.flow-connector {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  margin-bottom: 46px; /* Alinha exatamente com o centro vertical da caixa do ícone (56px) */
+  overflow: hidden;
+}
+
+.connector-line {
+  width: 100%;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.luminous-pulse {
+  position: absolute;
+  top: -1px;
+  left: -35%;
+  width: 35%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 55%,
+    #ffffff 100%
+  );
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
+  animation: linearPulseHorizontal 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes nodeActivate {
+  0%, 100% {
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  }
+  20% {
+    border-color: rgba(255, 255, 255, 0.55);
+    box-shadow: 0 0 24px rgba(255, 255, 255, 0.18);
+  }
+}
+
+@keyframes haloPulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  18% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  45% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes linearPulseHorizontal {
+  0% {
+    left: -35%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+/* =========================================================================
+   RESPONSIVO (MOBILE: FLUXO VERTICAL COM ÍCONES À ESQUERDA)
+   ========================================================================= */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .section-title {
+    font-size: clamp(2.1rem, 4.5vw, 3.75rem); /* 👈 MAIS EQUILIBRADO EM DESKTOP E ULTRAWIDE */
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    margin: 0 0 36px;
+  }
+
+  .section-subtitle {
+    font-size: clamp(0.8rem, 1.3vw, 0.9rem);
+    margin-bottom: 24px;
+  }
+
+  .linear-flow-stage {
+    padding: 32px 20px;
+  }
+
+  .flow-track {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .flow-node {
+    flex-direction: row;
+    min-width: auto;
+    gap: 16px;
+  }
+
+  .node-icon-shell {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+
+  .linear-icon {
+    width: 21px;
+    height: 21px;
+  }
+
+  .node-meta {
+    align-items: flex-start;
+  }
+
+  .node-label {
+    text-align: left;
+    font-size: 0.95rem;
+  }
+
+  .flow-connector {
+    width: 2px;
+    height: 36px;
+    margin: 4px 0 4px 23px; /* Alinha exatamente com o centro da caixa de 48px */
+    flex: none;
+  }
+
+  .connector-line {
+    width: 1px;
+    height: 100%;
+  }
+
+  .luminous-pulse {
+    top: -35%;
+    left: 0;
+    width: 2px;
+    height: 35%;
+    background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.45) 55%, #ffffff 100%);
+    animation: linearPulseVertical 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+}
+
+@keyframes linearPulseVertical {
+  0% {
+    top: -35%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}

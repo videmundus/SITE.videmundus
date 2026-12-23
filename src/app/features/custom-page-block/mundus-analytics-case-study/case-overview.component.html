@@ -1,0 +1,24 @@
+<section id="visao-geral" class="doc-section">
+  <div class="section-eyebrow-row">
+    <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <rect x="3" y="3" width="7" height="7" rx="1.5" />
+      <rect x="14" y="3" width="7" height="7" rx="1.5" />
+      <rect x="3" y="14" width="7" height="7" rx="1.5" />
+      <rect x="14" y="14" width="7" height="7" rx="1.5" />
+    </svg>
+    <span class="doc-badge">{{ badge() }}</span>
+  </div>
+
+  <h1 class="doc-h1">{{ title() }}</h1>
+
+  <p class="doc-lead">{{ lead() }}</p>
+
+  <div class="metrics-strip">
+    @for (kpi of kpis(); track kpi.label) {
+      <div class="metric-box graphite-card">
+        <span class="metric-label">{{ kpi.label }}</span>
+        <strong class="metric-value">{{ kpi.value }}</strong>
+      </div>
+    }
+  </div>
+</section>

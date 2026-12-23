@@ -1,0 +1,69 @@
+<!-- GATILHO DO MENU (Botão Hambúrguer Fixo) -->
+<button class="menu-toggle" [class.active]="isMenuOpen()" (click)="toggleMenu()">
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+
+<!-- PAINEL FULLSCREEN EXPANSÍVEL -->
+<div class="fullscreen-menu" [class.open]="isMenuOpen()">
+  <div class="menu-content">
+
+    <div class="menu-section">
+      <span class="menu-label">Página</span>
+      <a routerLink="/" class="menu-card-link" (click)="isMenuOpen.set(false)">
+        <span class="link-title">Início</span>
+        <p class="link-description">Página Inicial</p>
+      </a>
+        <a href="#" class="menu-card-link" (click)="openContactOverlay($event)">
+          <span class="link-title">Contato</span>
+          <p class="link-description">Vamos conversar</p>
+        </a>      
+    </div>
+
+    <!-- SEÇÃO 1: ECOSSISTEMA MUNDUS -->
+    <div class="menu-section">
+      <span class="menu-label">Ecossistema Mundus</span>
+      
+      <a routerLink="/features/custom-page/mundus-security-product" class="menu-card-link" (click)="isMenuOpen.set(false)">
+        <span class="link-title">mundus security</span>
+        <p class="link-description">Controle centralizado de identidades, permissões e acesso a plataformas corporativas modernas</p>
+      </a>
+
+      <a routerLink="/features/custom-page/mundus-data-collector" class="menu-card-link" (click)="isMenuOpen.set(false)">
+        <span class="link-title">mundus data collector</span>
+        <p class="link-description">Coletor de Dados Florestais - Árvores e Auditoria de Cargas</p>
+      </a>
+
+      <a routerLink="/features/custom-page/mundus-analytics" class="menu-card-link" (click)="isMenuOpen.set(false)">
+        <span class="link-title">mundus analytics</span>
+        <p class="link-description">Modelagem matemática, otimização e simulação de cenários para apoiar decisões em ambientes complexos</p>
+      </a>
+    </div>
+
+    <!-- SEÇÃO 2: EMPRESA -->
+    <div class="menu-section">
+      <span class="menu-label">Empresa</span>
+    
+      <a routerLink="/user-support" class="menu-card-link" (click)="closeMenu()">
+        <span class="link-title">Plataforma de Serviços</span>
+        <p class="link-description">Suporte a Usuários</p>
+      </a>
+
+      <a routerLink="/backoffice" class="menu-card-link" (click)="closeMenu()">
+        <span class="link-title">BackOffice</span>
+        <p class="link-description">Gestão interna, configurações e administração de conteúdo</p>
+      </a>        
+      
+      <a routerLink="/consultoria-senior" class="menu-card-link" (click)="closeMenu()">
+        <span class="link-title">Consultoria Sênior</span>
+        <p class="link-description">Arquitetura, performance e governança</p>
+      </a>
+      
+      <a routerLink="/documentacao" class="menu-card-link" (click)="closeMenu()">
+        <span class="link-title">Documentação</span>
+        <p class="link-description">Guias, APIs e materiais técnicos</p>
+      </a>
+    </div>
+  </div>
+</div>

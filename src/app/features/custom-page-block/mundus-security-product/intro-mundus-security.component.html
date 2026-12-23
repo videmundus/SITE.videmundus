@@ -1,0 +1,27 @@
+<section class="section hero">
+  <div class="container hero-logo">
+    <img ngSrc="images/logo.MUNDUS-SECURITY.png" width="160" height="160" alt="Mundus Security" priority />
+  </div>
+  <div class="container hero-content">
+    <p class="eyebrow">{{ content().badge }}</p>
+    <h1>{{ content().headline }}</h1>
+    @if (content().subheadline) { 
+      <p class="lead">{{ content().subheadline }}</p> 
+    }
+  </div>
+  <div class="actions">
+    <div class="action-buttons">
+      <button
+            type="button"
+            class="learn-more-link"
+            (click)="letsTalkOverlay.open({
+              subtitle: 'Vamos conversar sobre como aplicar mundus security na sua operação.'
+            })"
+      >
+        {{ content().primaryCta }}
+      </button>
+      <!-- <a href="/features/custom-page/mundus-security-product#security-contact">{{ content().primaryCta }}</a> -->
+      <a routerLink="/features/custom-page/mundus-security-product-docs">{{ content().secondaryCta }}</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+<section class="block-container">
+  <div class="block-glow"></div>
+  <div class="block-content">
+    <div class="block-header">
+      <div>
+        <p class="block-eyebrow">Pain points</p>
+        <h2 class="block-title">{{ content().title }}</h2>
+      </div>
+      <div class="block-icon">
+        <span class="block-icon-glyph">•</span>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      @for (item of content().points; track item) {
+        <article class="card-item">
+          <div class="card-index">{{ $index + 1 }}</div>
+          <p class="card-text">{{ item }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

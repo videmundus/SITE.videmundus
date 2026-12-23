@@ -1,0 +1,142 @@
+:host {
+  display: block;
+}
+
+.doc-section {
+  scroll-margin-top: 96px;
+  padding-top: 72px;
+  margin-top: 72px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.section-eyebrow-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: #737373;
+}
+
+.section-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.doc-badge {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #737373;
+}
+
+.doc-h2-title {
+  font-size: 1.65rem;
+  font-weight: 300;
+  color: #111111;
+  margin: 0 0 16px;
+  line-height: 1.3;
+}
+
+.doc-p {
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: #555555;
+  margin: 0 0 28px;
+}
+
+.premises-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.premise-card {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.premise-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #111111;
+  margin-bottom: 8px;
+}
+
+.premise-desc {
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: #555555;
+  margin: 0;
+}
+
+.methodology-callout {
+  background: #f4f4f5;
+  border-left: 3px solid #18181b;
+  border-radius: 0 8px 8px 0;
+  padding: 16px 20px;
+}
+
+.methodology-callout p {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: #3f3f46;
+}
+
+.bibliography-callout {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.callout-label {
+  font-family: 'Consolas', monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #52525b;
+}
+
+.callout-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  margin-top: 4px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #18181b;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.callout-link:hover {
+  color: #181818;
+}
+
+.callout-link svg {
+  width: 14px;
+  height: 14px;
+}
+
+
+@media (max-width: 900px) {
+  .premises-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

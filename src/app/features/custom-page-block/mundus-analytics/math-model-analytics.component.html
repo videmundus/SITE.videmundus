@@ -1,0 +1,55 @@
+<section id="modelo-matematico" class="block-section math-section">
+  <!-- Fórmula Matemática Grande e Semitransparente em Segundo Plano -->
+  <div class="math-watermark" aria-hidden="true">
+    <svg viewBox="0 0 1100 420" class="math-watermark-svg">
+      <text x="40" y="135" class="wm-primary">
+        max Z = ∑ cⱼ xⱼ
+      </text>
+      <text x="120" y="255" class="wm-secondary">
+        s.a.   ∑ aᵢⱼ xⱼ ≤ bᵢ   ∀ i ∈ M
+      </text>
+      <text x="260" y="360" class="wm-tertiary">
+        xⱼ ≥ 0 ,   xⱼ ∈ ℝⁿ × ℤᵐ
+      </text>
+    </svg>
+  </div>
+
+  <div class="block-container math-layout">
+    <div class="math-copy">
+      <h2 class="section-title-xl math-title">{{ content().title }}</h2>
+      @if (content().subtitle) {
+        <p class="math-subtitle">{{ content().subtitle }}</p>
+      }
+      @if (content().description) {
+        <div class="formula-pill">
+          <code>{{ content().description }}</code>
+        </div>
+      }
+    </div>
+
+    <!-- Card Estruturado do Modelo de Otimização -->
+    <div class="model-card">
+      @if (objectiveItem(); as obj) {
+        <div class="model-objective">
+          <span class="objective-tag">FUNÇÃO OBJETIVO</span>
+          <h3 class="objective-title">{{ obj.title }}</h3>
+          <p class="subject-to">{{ obj.text }}</p>
+        </div>
+      }
+
+      <ul class="constraints-list">
+        @for (item of constraintItems(); track item.title; let i = $index) {
+          <li class="constraint-row">
+            <span class="row-index">R{{ i + 1 }}</span>
+            <div class="row-content">
+              <strong>{{ item.title }}</strong>
+              @if (item.text) {
+                <span>{{ item.text }}</span>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

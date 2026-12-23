@@ -1,0 +1,13 @@
+<section class="section-capabilities">
+  <div class="container">
+    <h2 class="section-title">{{ content().title }}</h2>
+    <div class="capabilities-grid">
+      @for (feature of content().features; track feature.title) {
+        <article class="capability-card">
+          <h3 class="card-title">{{ feature.title }}</h3>
+          <p class="card-text">{{ feature.text }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

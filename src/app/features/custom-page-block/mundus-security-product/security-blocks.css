@@ -1,0 +1,9 @@
+:host { display: block; }
+.section { background: #fafafa; color: #171717; padding: 120px 24px; }
+.container { max-width: 1200px; margin: 0 auto; }
+.eyebrow { margin: 0 0 24px; color: #454545; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; }
+h2 { margin: 0 0 24px; font-size: clamp(2rem, 3.5vw, 3.5rem); font-weight: 400; line-height: 1.15; letter-spacing: -.03em; }
+.lead { max-width: 850px; color: #444; font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.5; }
+p { line-height: 1.65; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+@media (max-width: 768px) { .section { padding: 72px 8vw; } }

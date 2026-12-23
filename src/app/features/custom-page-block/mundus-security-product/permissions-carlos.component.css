@@ -1,0 +1,439 @@
+/* .tree { list-style: none; padding: 0; margin: 48px 0 0; }
+.tree-item { margin: 12px 0 12px calc(min(var(--level), 3) * 32px); }
+.node { display: flex; align-items: center; gap: 20px; max-width: 700px; padding: 18px 22px; background: #fff; border: 1px solid #ddd; border-radius: 12px; }
+.node img { object-fit: contain; flex-shrink: 0; }
+.node strong, .node span { display: block; }
+.node span { color: #444; margin-top: 4px; }
+.parent { font-size: .85rem; }
+@media (max-width: 600px) { .tree-item { margin-left: calc(min(var(--level), 3) * 12px); } } */
+
+.treeview-section {
+  background: #383838;
+  color: #171717;
+  padding: 140px 24px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid #EAEAEA;
+}
+
+.treeview-container {
+  width: 100%;
+  max-width: 1140px;
+}
+
+.treeview-header {
+  text-align: left;
+  margin-bottom: 72px;
+  max-width: 780px;
+}
+
+.treeview-eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.treeview-title {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  margin: 0 0 20px 0;
+  line-height: 1.15;
+}
+
+.treeview-subtitle {
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: #FFFFFF;
+  margin: 0 0 8px 0;
+}
+
+.treeview-description {
+  font-size: 1rem;
+  font-weight: 300;
+  color: #FFFFFF;
+  margin: 0;
+  line-height: 1.6;
+}
+
+@media (min-width: 769px) {
+  .treeview-title { font-size: clamp(2rem, 3.5vw, 3.5rem); }
+  .treeview-subtitle, .treeview-description { font-size: clamp(1.15rem, 2vw, 1.5rem); }
+}
+
+/* =========================================================
+   PALCO DO ORGANOGRAMA 3D
+   ========================================================= */
+.org-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: radial-gradient(circle at 50% 0%, #FFFFFF 0%, #F3F3F3 100%);
+  border: 1px solid #E5E5E5;
+  border-radius: 24px;
+  padding: 64px 32px;
+  box-shadow: 
+    0 20px 50px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  perspective: 1200px;
+}
+
+/* Cards Base com Profundidade 3D */
+.node-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E2E2;
+  border-radius: 16px;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.03),
+    0 12px 24px -4px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 #FFFFFF;
+}
+
+/* Nível 0 (Empresa) e Nível 1 (Usuário) */
+.level-company,
+.level-user {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 32px;
+  min-width: 340px;
+  position: relative;
+  z-index: 2;
+}
+
+.level-company {
+  background: #FFFFFF;/*linear-gradient(180deg, #FFFFFF 0%, #F9F9F9 100%); */
+  border-color: #D4D4D4;
+}
+
+.level-user {
+  background: #383838;
+  border-color: #262626;
+  color: #FFFFFF;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.18);
+}
+
+.node-icon-ring {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  background: #F5F5F5;
+  border: 1px solid #E5E5E5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  flex-shrink: 0;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
+}
+
+.level-company .node-icon-ring {
+  width: 85px;
+  height: 85px;
+}
+
+.user-ring {
+  background: #B0B0B0;
+  border-color: #333333;
+}
+
+.node-icon-ring img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.node-badge {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #888888;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.level-user .node-badge {
+  color: #B0B0B0;
+}
+
+.node-name {
+  font-size: 1.15rem;
+  font-weight: 500;
+  margin: 0 0 2px 0;
+  letter-spacing: -0.01em;
+}
+
+.node-desc {
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: #737373;
+  margin: 0;
+}
+
+.level-user .node-desc {
+  color: #A3A3A3;
+}
+
+/* Conectores Verticais */
+.connector-vertical.primary {
+  width: 2px;
+  height: 36px;
+  background: linear-gradient(180deg, #A3A3A3 0%, #D4D4D4 100%);
+}
+
+.connector-vertical.secondary {
+  width: 2px;
+  height: 28px;
+  background: #D4D4D4;
+  margin: 0 auto;
+  transition: background 0.3s ease;
+}
+
+/* =========================================================
+   RAMIFICAÇÃO HORIZONTAL (3 COLUNAS)
+   ========================================================= */
+.branches-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: 28px auto 28px auto;
+  column-gap: 28px;
+  width: 100%;
+  position: relative;
+}
+
+.branch-column {
+  display: grid;
+  grid-row: 1 / span 4;
+  grid-template-rows: subgrid;
+  align-items: center;
+  position: relative;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Linha Horizontal do Barramento Superior */
+.branch-stem {
+  width: 100%;
+  height: 28px;
+  position: relative;
+}
+
+/* Haste vertical descendo para cada App */
+.branch-stem::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #D4D4D4;
+  transform: translateX(-50%);
+}
+
+/* Barra horizontal conectando as colunas */
+.branch-column:not(:first-child):not(:last-child) .branch-stem::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -14px;
+  right: -14px;
+  height: 2px;
+  background: #D4D4D4;
+}
+
+.branch-column:first-child .branch-stem::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  right: -14px;
+  height: 2px;
+  background: #D4D4D4;
+}
+
+.branch-column:last-child .branch-stem::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -14px;
+  right: 50%;
+  height: 2px;
+  background: #D4D4D4;
+}
+
+/* Card da Aplicação (Nível 2) */
+.level-app {
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  text-align: left;
+  background: #FFFFFF;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.app-icon {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.12));
+}
+
+.app-tag {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #737373;
+  background: #F5F5F5;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #E5E5E5;
+}
+
+.app-name {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #111111;
+  margin: 0 0 6px 0;
+}
+
+.app-desc {
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: #666666;
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* Destaque Semântico por Aplicação (Nível 2) */
+.level-app[data-role="E-Commerce XPTO"] {
+  border-left: 3px solid #d9a6e8;
+}
+
+.level-app[data-role="BI XPTO"] {
+  border-left: 3px solid #c9f7c5;
+}
+
+.level-app[data-role="RH CLOUD"] {
+  border-left: 3px solid #80e8f0;
+}
+
+/* Card de Permissão / Role (Nível 3 - Badge Acoplado) */
+.level-role {
+  width: 100%;
+  height: 100%;
+  min-height: 150px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #FFFFFF;
+  border-color: #E5E5E5;
+}
+
+.role-icon-box {
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.role-icon-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.role-details {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.role-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #111111;
+}
+
+.role-desc {
+  font-size: 0.78rem;
+  font-weight: 300;
+  color: #666666;
+}
+
+/* Destaque Semântico por Papel */
+.level-role[data-role="ADMIN_INTERNAL"] {
+  border-left: 3px solid #d9a6e8;
+}
+
+.level-role[data-role="OPERATOR"] {
+  border-left: 3px solid #c9f7c5;
+}
+
+.level-role[data-role="READER"] {
+  border-left: 3px solid #80e8f0;
+}
+
+/* =========================================================
+   INTERATIVIDADE E ELEVAÇÃO 3D AO PASSAR O MOUSE
+   ========================================================= */
+.org-stage.has-selection .branch-column:not(.is-active) {
+  opacity: 0.45;
+  transform: scale(0.98);
+}
+
+.branch-column.is-active .level-app,
+.branch-column.is-active .level-role {
+  transform: translateY(-6px) translateZ(20px);
+  border-color: #111111;
+  box-shadow: 
+    0 20px 35px -10px rgba(0, 0, 0, 0.12),
+    0 8px 16px -6px rgba(0, 0, 0, 0.08);
+}
+
+.branch-column.is-active .connector-vertical.secondary,
+.branch-column.is-active .branch-stem::after {
+  background: #111111;
+}
+
+/* Responsividade Mobile */
+@media (max-width: 900px) {
+  .branches-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-rows: 1fr;
+    gap: 32px;
+  }
+
+  .branch-column {
+    grid-row: auto;
+    grid-template-rows: 28px 1fr 28px 1fr;
+  }
+
+  .branch-stem::before {
+    display: none;
+  }
+
+  .level-company,
+  .level-user {
+    min-width: 100%;
+  }
+}

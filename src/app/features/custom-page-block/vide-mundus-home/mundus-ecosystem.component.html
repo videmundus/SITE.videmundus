@@ -1,0 +1,34 @@
+<section class="ecosystem">
+  <div class="ecosystem-container">
+    
+    <header class="ecosystem-header">
+      <h2 class="ecosystem-title">{{ content()?.title || 'ECOSSISTEMA MUNDUS' }}</h2>
+      @if (content().subtitle; as subtitle) {
+        <p class="ecosystem-subtitle">{{ subtitle }}</p>
+      }
+      @if (content().description; as description) {
+        <p class="ecosystem-header-description" [class.ecosystem-subtitle]="!content().subtitle">{{ description }}</p>
+      }
+    </header>
+
+    <div class="ecosystem-cards">
+      @for (feature of content().features; track feature.title) {
+        <article class="ecosystem-card">
+          
+          <!-- Tag dinâmica vinda direta do banco -->
+          <span class="ecosystem-tag">{{ feature.tag || 'Produto' }}</span>
+          
+          <!-- Ícone 3D customizado -->
+          @if (feature.image) {
+            <img [src]="feature.image" class="ecosystem-icon" [alt]="feature.title">
+          }
+          
+          <h3 class="ecosystem-name">{{ feature.title }}</h3>
+          <p class="ecosystem-description">{{ feature.text }}</p>
+          <a class="ecosystem-link" [routerLink]="feature.link" [attr.aria-label]="'Conhecer produto ' + feature.title">Conhecer produto</a>
+          
+        </article>
+      }
+    </div>
+  </div>
+</section>

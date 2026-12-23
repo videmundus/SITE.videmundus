@@ -1,0 +1,87 @@
+.home-wrapper {
+  @apply bg-[#050505] text-white min-h-screen w-full flex flex-col;
+}
+
+/* Estilização do Hero Estático em Latim */
+.hero-latim-section {
+  @apply w-full min-h-screen flex flex-col justify-center items-center relative overflow-hidden bg-[#050505];
+}
+
+/* O Segredo do brilho sutil centralizado convertido para Tailwind */
+.hero-latim-section::before {
+  content: "";
+  @apply absolute rounded-full pointer-events-none z-0 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2;
+  width: min(90vw, 1200px);
+  height: min(90vw, 1200px);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.08) 70%,
+    rgba(255, 255, 255, 0.03) 70%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  filter: blur(90px);
+}
+
+.hero-latim-content {
+  @apply flex flex-col items-center justify-center gap-4 text-center z-10 -translate-y-[5vh] w-full;
+  max-width: min(90vw, 1400px);
+}
+
+/* Animações de Fade e Rotação da Logo */
+.logo-animation-wrapper {
+  @apply z-10 opacity-0 scale-95 animate-fadeInLogo;
+  animation-fill-mode: forwards;
+}
+
+.logo-globe {
+  @apply w-auto mb-4 object-contain animate-rotateLogo;
+  height: min(22vh, 270px);
+  max-width: min(55vw, 320px);
+}
+
+.latim-headline {
+  font-family: 'Cormorant Garamond', serif;
+  @apply text-white tracking-[0.18em] uppercase opacity-0 translate-y-5 animate-fadeInText z-10 mb-2;
+  font-size: clamp(2rem, 4vw, 5rem);
+  animation-delay: 1s; /* Acelerado para sincronizar com o build local */
+  animation-fill-mode: forwards;
+  line-height: 1.1;
+}
+
+.latim-subheadline {
+  font-family: 'Lato', sans-serif;
+  @apply italic text-[#bdbdbd] tracking-wide opacity-0 translate-y-5 animate-fadeInText z-10 max-w-[700px] mt-2 block;
+  font-size: clamp(0.9rem, 0.8rem + 1vw, 1.4rem);
+  animation-delay: 1.8s;
+  animation-fill-mode: forwards;
+}
+
+.scroll-arrow {
+  @apply absolute text-2xl font-semibold text-slate-200 animate-bounceArrow z-10;
+  left: 0;
+  right: 0;
+  bottom: clamp(1rem, 4vh, 2rem);
+  text-align: center;
+}
+
+/* KEYFRAMES COMPATÍVEIS COM O ENGINE DO ANGULAR */
+@keyframes rotateLogo {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes fadeInLogo {
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes fadeInText {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes bounceArrow {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(10px); }
+  60% { transform: translateY(5px); }
+}
+
+.animate-rotateLogo { animation: rotateLogo 90s linear infinite; }
+.animate-fadeInLogo { animation: fadeInLogo 2.5s ease forwards; }
+.animate-fadeInText { animation: fadeInText 2s ease forwards; }
+.animate-bounceArrow { animation: bounceArrow 2s infinite; }

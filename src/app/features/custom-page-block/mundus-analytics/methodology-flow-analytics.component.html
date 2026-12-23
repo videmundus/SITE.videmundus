@@ -1,0 +1,28 @@
+<!-- methodology-flow-analytics.component.html -->
+<section class="block-section flow-section">
+  <div class="block-container">
+    <h2 class="section-title-xl flow-title">{{ content().title }}</h2>
+
+    <!-- Nuvem Global Viva de Variáveis de Decisão (vinda do Banco de Dados) -->
+    <div class="global-word-cloud" role="img" [attr.aria-label]="content().title">
+      <div class="cloud-aura" aria-hidden="true"></div>
+
+      @for (word of content().words; track word.text) {
+        <span
+          class="cloud-word"
+          [class]="'tier-' + word.tier"
+          [class.is-vertical]="word.vertical"
+          [class.is-accent]="word.accent"
+          [style.left.%]="word.x"
+          [style.top.%]="word.y"
+          [style.--dur.s]="word.dur"
+          [style.--delay.s]="word.delay"
+          [style.--dx.px]="word.dx"
+          [style.--dy.px]="word.dy"
+        >
+          {{ word.text }}
+        </span>
+      }
+    </div>
+  </div>
+</section>

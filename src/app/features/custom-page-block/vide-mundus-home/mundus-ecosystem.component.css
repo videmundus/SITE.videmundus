@@ -1,0 +1,172 @@
+.ecosystem {
+    background: #FAFAFA;
+    color: #171717;
+    padding: 160px 24px;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ecosystem-container {
+    width: 100%;
+    max-width: 1200px;
+}
+
+.ecosystem-header {
+    text-align: left;
+    margin-bottom: 64px;
+}
+
+.ecosystem-title {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: .8rem;
+    font-weight: 400;
+    letter-spacing: .2em;
+    color: #111;
+    text-transform: uppercase;
+}
+
+.ecosystem-subtitle {
+    margin: 24px 0 0;
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(min(7vw, 5vh), calc(2.6vw + 1.8vh), min(10vw, 5.2vh));
+    font-weight: 300;
+    line-height: 1.35;
+    letter-spacing: -.01em;
+    color: #555;
+}
+
+.ecosystem-header-description:not(.ecosystem-subtitle) {
+    margin: 24px 0 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    color: #555;
+}
+
+@media (width > 768px) {
+    .ecosystem-subtitle {
+        font-size: clamp(min(4.9vw, 3.5vh), calc(1.82vw + 1.26vh), min(7vw, 3.64vh));
+    }
+}
+
+.ecosystem-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    width: 100%;
+}
+
+.ecosystem-card {
+    --card-inline-padding: 36px;
+    --card-border-width: 1px;
+    background: #ffffff;
+    border: var(--card-border-width) solid #e5e5e5;
+    border-radius: 12px;
+    padding: 48px var(--card-inline-padding);
+    display: flex;
+    flex-direction: column;
+    min-height: 460px;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.01);
+}
+
+.ecosystem-card:hover {
+    border-color: #b5b5b5;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.04);
+    transform: translateY(-4px);
+}
+
+.ecosystem-tag {
+    font-size: 0.68rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #666;
+    border: 1px solid currentColor;
+    border-radius: 12px;
+    padding: 0.4em 0.7em;
+    align-self: flex-start;
+    margin-bottom: 24px;
+}
+
+/* Centralização e escala dos seus ícones artesanais 3D */
+.ecosystem-icon {
+    /* Percentages normally exclude the card's padding and border. */
+    width: calc(48.6% + 0.972 * (var(--card-inline-padding) + var(--card-border-width)));
+    aspect-ratio: 1;
+    object-fit: contain;
+    filter: grayscale(100%);
+    margin: 20px auto 40px auto;
+    display: block;
+}
+
+.ecosystem-icon[src$="identity_card.png"] {
+    filter: grayscale(100%) invert(55%);
+}
+
+.ecosystem-name {
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: #000000;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+}
+
+.ecosystem-description {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: #666666;
+    line-height: 1.6;
+    text-align: justify;
+    flex-grow: 1;
+}
+
+.ecosystem-link {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: #171717;
+    text-decoration: none;
+    margin-top: 32px;
+    width: fit-content;
+    transition: opacity 0.2s ease;
+}
+
+.ecosystem-link:hover {
+    opacity: 0.6;
+}
+
+.ecosystem-link:focus-visible {
+    outline: 3px solid #171717;
+    outline-offset: 3px;
+}
+
+@media (min-width: 960px) and (max-width: 1199px) {
+    .ecosystem-description,
+    .ecosystem-link {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 1024px) {
+    .ecosystem-cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .ecosystem {
+        padding: 64px 8vw;
+    }
+
+    .ecosystem-cards { grid-template-columns: 1fr; gap: 20px; }
+    .ecosystem-card { --card-inline-padding: 24px; min-height: 400px; padding: 32px var(--card-inline-padding); }
+}
+
+@media (max-width: 480px) {
+    .ecosystem-cards { grid-template-columns: 1fr; gap: 16px; }
+    .ecosystem-card { --card-inline-padding: 16px; min-height: 360px; padding: 24px var(--card-inline-padding); }
+}

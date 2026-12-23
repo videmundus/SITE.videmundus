@@ -1,0 +1,27 @@
+<section class="section-hero">
+  <div class="container">
+    <span class="hero-badge">{{ content().badge }}</span>
+    <h1 class="hero-headline">{{ content().headline }}</h1>
+    <p class="hero-subheadline">{{ content().subheadline }}</p>
+
+    @if (content().pillars?.length) {
+      <div class="hero-support">
+        <p>{{ content().pillars![0].answer }}</p>
+      </div>
+    }
+  </div>
+  <div class="actions">
+    <div class="action-buttons">
+      <button
+            type="button"
+            class="learn-more-link"
+            (click)="letsTalkOverlay.open({
+              subtitle: 'Vamos conversar sobre como aplicar mundus data collector na sua operação.'
+            })"
+      >
+        Falar com Especialista
+      </button>      
+      <!-- <a href="/features/custom-page/mundus-data-collector#security-contact">Falar com Especialista</a> -->
+    </div>
+  </div>
+</section>

@@ -1,0 +1,259 @@
+.talk-section {
+  --talk-title-color: #ffffff;
+  --talk-subtitle-color: #a3a3a3;
+  --talk-surface-color: #0d0d0f;
+  --talk-border-color: rgba(255, 255, 255, 0.08);
+  background: #050505;
+  color: var(--talk-title-color);
+  padding: 140px 24px 32px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.talk-container {
+  width: 100%;
+  max-width: 1200px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: 80px;
+}
+
+.talk-info-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.talk-title {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: var(--talk-title-color);
+  text-transform: uppercase;
+}
+
+.talk-subtitle {
+  margin: 24px 0 0;
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(min(7vw, 5vh), calc(2.6vw + 1.8vh), min(10vw, 5.2vh));
+  font-weight: 300;
+  color: var(--talk-subtitle-color);
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+}
+
+@media (width > 768px) {
+  .talk-subtitle {
+    font-size: clamp(min(4.9vw, 3.5vh), calc(1.82vw + 1.26vh), min(7vw, 3.64vh));
+  }
+}
+
+/* Cartão Monolítico Minimalista */
+.concierge-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--talk-surface-color);
+  border: 1px solid var(--talk-border-color);
+  border-radius: 16px;
+  padding: 40px;
+  gap: 32px;
+}
+
+.concierge-top {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.concierge-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a3a3a3;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #dddddd;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.65);
+}
+
+.concierge-copy {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: #a3a3a3;
+}
+
+.concierge-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.open-overlay-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  width: 100%;
+  color: #ffffff;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  padding: 14px 20px;
+  text-align: center;
+  text-transform: lowercase;
+  cursor: pointer;
+  background: none;
+  font-size: 0.96rem;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.2s ease;
+}
+
+.open-overlay-btn:hover {
+  background: #131314;
+  color: #fafafa;
+  border-color: #ffffff;
+}
+
+.btn-arrow {
+  font-family: monospace;
+  font-size: 1.1rem;
+  transition: transform 0.2s ease;
+}
+
+.open-overlay-btn:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+.concierge-divider {
+  height: 1px;
+  background: var(--talk-border-color);
+  width: 100%;
+}
+
+/* Destaque Institucional LinkedIn */
+.linkedin-presence {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.linkedin-presence:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.linkedin-icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e5e5e5;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.linkedin-presence:hover .linkedin-icon-box {
+  background: #ffffff;
+  color: #080808;
+}
+
+.linkedin-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.linkedin-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #737373;
+}
+
+.linkedin-handle {
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: #d4d4d4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.linkedin-presence:hover .linkedin-handle {
+  color: #ffffff;
+}
+
+.external-arrow {
+  font-size: 0.9rem;
+  color: #737373;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.linkedin-presence:hover .external-arrow {
+  color: #ffffff;
+  transform: translate(2px, -2px);
+}
+
+.talk-meta-footer {
+  grid-column: 1 / -1;
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 24px;
+  font-size: 0.85rem;
+  color: #737373;
+  text-align: center;
+}
+
+.talk-meta-footer p {
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+@media (max-width: 960px) {
+  .talk-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  .concierge-card {
+    padding: 28px 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .talk-section {
+    padding: 80px 8vw 24px;
+  }
+}

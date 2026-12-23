@@ -1,0 +1,58 @@
+<section id="problema-decisao" class="doc-section">
+  <div class="section-eyebrow-row">
+    <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 8v4l2.5 2.5" />
+    </svg>
+    <span class="doc-badge">{{ badge() }}</span>
+  </div>
+
+  <h2 class="doc-h2-title">{{ title() }}</h2>
+
+  <p class="doc-p" [innerHTML]="leadHtml()"></p>
+
+  <div class="arch-columns">
+    @for (col of columns(); track col.headerTitle) {
+      <div class="arch-panel dark">
+        <div class="panel-header">
+          <span
+            class="panel-dot"
+            [class.human]="col.dotType === 'human'"
+            [class.machine]="col.dotType === 'machine'"
+          ></span>
+          <h3>{{ col.headerTitle }}</h3>
+        </div>
+        <div class="flow-steps">
+          @for (item of col.items; track item.title) {
+            <div class="flow-item">
+              <h4>{{ item.title }}</h4>
+              <p>{{ item.description }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="cost-benchmark-card">
+    <div class="benchmark-header">
+      <span class="sub-eyebrow">{{ benchmarkTitle() }}</span>
+      <span class="benchmark-tag">{{ benchmarkTag() }}</span>
+    </div>
+
+    <div class="cost-bars">
+      @for (item of costBreakdown(); track item.label) {
+        <div class="cost-row">
+          <div class="cost-meta">
+            <span class="cost-name">{{ item.label }}</span>
+            <span class="cost-pct">{{ item.share }}%</span>
+          </div>
+          <div class="cost-track">
+            <div class="cost-fill" [style.width.%]="item.share"></div>
+          </div>
+          <span class="cost-note">{{ item.note }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>

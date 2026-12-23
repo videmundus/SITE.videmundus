@@ -1,0 +1,127 @@
+.flow-section {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  background: #09090b;
+  color: #f4f4f5;
+  overflow: hidden;
+}
+
+.flow-title {
+  color: #AFAFAF;
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  margin-bottom: 3.5rem;
+}
+
+.global-word-cloud {
+  position: relative;
+  width: 80%;
+  height: 620px;
+  margin: 0 auto;
+  user-select: none;
+}
+
+.cloud-aura {
+  position: absolute;
+  inset: 10% 15%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #DDD 0%,
+    #181818 25%,
+    transparent 72%
+  );
+  filter: blur(24px);
+  pointer-events: none;
+}
+
+.cloud-word {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #E4E4E7;
+  will-change: transform, opacity;
+  animation: breatheFloat var(--dur, 10s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+.cloud-word.is-vertical {
+  writing-mode: vertical-rl;
+  transform: translate(-50%, -50%) rotate(180deg);
+  animation-name: breatheFloatVertical;
+}
+
+.cloud-word.is-accent {
+  /* color: #7dd3fc; */
+  color: #FFF;
+  text-shadow: 0 0 28px rgba(56, 189, 248, 0.32);
+}
+
+/* Hierarquia de Pesos da Word Cloud */
+.tier-hero {
+  font-size: clamp(2.6rem, 5.4vw, 4.4rem);
+  font-weight: 600;
+  z-index: 5;
+}
+
+.tier-major {
+  font-size: clamp(1.55rem, 3vw, 2.45rem);
+  font-weight: 500;
+  color: #f4f4f5;
+  z-index: 4;
+}
+
+.tier-medium {
+  font-size: clamp(1.05rem, 1.85vw, 1.45rem);
+  font-weight: 400;
+  color: #a1a1aa;
+  z-index: 3;
+}
+
+.tier-minor {
+  font-size: clamp(0.82rem, 1.25vw, 1rem);
+  font-weight: 400;
+  color: #71717a;
+  z-index: 2;
+}
+
+.tier-micro {
+  font-size: clamp(0.7rem, 0.95vw, 0.82rem);
+  font-weight: 400;
+  color: #52525b;
+  z-index: 1;
+}
+
+@keyframes breatheFloat {
+  0% {
+    transform: translate(-50%, -50%) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate(-50%, -50%) translate3d(var(--dx, 5px), var(--dy, -5px), 0);
+  }
+}
+
+@keyframes breatheFloatVertical {
+  0% {
+    transform: translate(-50%, -50%) rotate(180deg) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(180deg) translate3d(var(--dx, 4px), var(--dy, -4px), 0);
+  }
+}
+
+@media (max-width: 768px) {
+  .global-word-cloud {
+    height: 460px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-word {
+    animation: none;
+  }
+}

@@ -1,0 +1,153 @@
+<section class="applied-experience">
+  <div class="experience-container">
+    
+    <!-- Cabeçalho Principal (Limpado e Sem Textos Hardcoded Repetitivos) -->
+    <header class="experience-header">
+      <h2 class="experience-title">{{ content()?.title || 'EXPERIÊNCIA APLICADA' }}</h2>
+      @if (content()?.subtitle) {
+        <p class="experience-subtitle">{{ content().subtitle }}</p>
+      }
+      @if (content().description; as description) {
+        <p class="experience-header-description">{{ description }}</p>
+      }
+    </header>
+
+    <!-- COLUNA SUPERIOR: Grade Dinâmica de 6 Cards Baseada no Screen Device -->
+    <div class="specialties-responsive-grid">
+      @for (item of specialties(); track item.title) {
+        <div class="specialty-card">
+          <h3 class="specialty-name">
+            {{ item.title }}
+          </h3>
+          @if (item.title === 'Pesquisa Operacional') {
+            <div class="specialty-icon operations-specialty-icon" aria-hidden="true">
+              <svg viewBox="0 0 100 100" focusable="false">
+                <rect x="14" y="17" width="72" height="66" rx="4" />
+                <path d="M14 35h72M36 35v48M58 35v48M14 51h72M14 67h72" />
+                <path d="M24 43h21M46 59h28M64 75h14" />
+                <path d="M26 12v10M74 12v10" />
+              </svg>
+            </div>
+          } @else {
+            <div
+              class="specialty-icon"
+              [class.architecture-specialty-icon]="item.title === 'Arquitetura de Software'"
+              [class.governance-specialty-icon]="item.title === 'Governança e Segurança'"
+              [class.agriculture-specialty-icon]="item.title === 'Agronegócio e Meio Ambiente'"
+              [class.integration-specialty-icon]="item.title === 'Integração de Sistemas'"
+              [class.digital-specialty-icon]="item.title === 'Produtos Digitais'"
+              aria-hidden="true">
+              @switch (item.title) {
+              @case ('Arquitetura de Software') {
+                <svg viewBox="0 0 100 100" focusable="false">
+                  <rect x="13" y="10" width="74" height="80" rx="3" />
+                  <rect x="20" y="17" width="13" height="10" rx="1" />
+                  <rect x="43" y="17" width="13" height="10" rx="1" />
+                  <rect x="66" y="17" width="13" height="10" rx="1" />
+                  <path d="M26 27v8h48v-8M50 35v8" />
+                  <path d="m50 41 5 5-5 5-5-5 5-5ZM31 48h12v11H31zM57 48h12v11H57z" />
+                  <path d="M50 51h-7M50 51h7M37 59v9h27v-9" />
+                  <path d="M24 70c0-3 6-5 13-5s13 2 13 5v10c0 3-6 5-13 5s-13-2-13-5V70Z" />
+                  <path d="M24 70c0 3 6 5 13 5s13-2 13-5M55 70c0-3 6-5 13-5s13 2 13 5v10c0 3-6 5-13 5s-13-2-13-5V70Z" />
+                  <path d="M55 70c0 3 6 5 13 5s13-2 13-5" />
+                </svg>
+              }
+              @case ('Governança e Segurança') {
+                <svg viewBox="0 0 100 100" focusable="false">
+                  <path d="M50 9 82 21v25c0 21-13 36-32 45-19-9-32-24-32-45V21L50 9Z" />
+                  <rect x="36" y="43" width="28" height="22" rx="4" />
+                  <path d="M42 43v-7a8 8 0 0 1 16 0v7M50 52v5" />
+                </svg>
+              }
+              @case ('Agronegócio e Meio Ambiente') {
+                <svg viewBox="0 0 100 100" focusable="false">
+                  <path d="M50 88V52M50 65 31 46M50 60l19-20M31 46V30M69 40V24M50 52V32" />
+                  <path d="M31 47c-12 0-19-8-19-19 12 0 19 7 19 19ZM69 41c12 0 19-8 19-19-12 0-19 7-19 19ZM50 33c-11-6-13-17-7-27 10 6 13 16 7 27Z" />
+                  <path d="M34 88h32" />
+                </svg>
+              }
+              @case ('Integração de Sistemas') {
+                <svg viewBox="0 0 100 100" focusable="false">
+                  <circle cx="50" cy="50" r="11" />
+                  <circle cx="20" cy="23" r="8" />
+                  <circle cx="80" cy="23" r="8" />
+                  <circle cx="20" cy="77" r="8" />
+                  <circle cx="80" cy="77" r="8" />
+                  <path d="m42 43-16-14M58 43l16-14M42 57 26 71M58 57l16 14" />
+                </svg>
+              }
+              @case ('Produtos Digitais') {
+                <svg viewBox="0 0 100 100" focusable="false">
+                  <rect x="12" y="16" width="76" height="55" rx="5" />
+                  <path d="M12 60h76M42 84h16M50 71v13" />
+                  <rect x="22" y="28" width="13" height="21" rx="2" />
+                  <rect x="43" y="28" width="13" height="21" rx="2" />
+                  <rect x="64" y="28" width="13" height="21" rx="2" />
+                  <path d="M29 36h0M50 36h0M71 36h0" />
+                </svg>
+              }
+            }
+          </div>
+          }
+          <p class="specialty-text">{{ item.text }}</p>
+          <!-- <a href="javascript:void(0)" class="specialty-link">Saiba um pouco mais</a> -->
+          <button
+            type="button"
+            class="learn-more-link"
+            (click)="letsTalkOverlay.open({
+              subtitle: 'Vamos conversar sobre como aplicar ' + item.title + ' na sua operação.'
+            })"
+          >
+            Saiba um pouco mais
+          </button>
+        </div>
+      }
+    </div>
+
+    <!-- COLUNA INFERIOR: Painel de Infográfico de Alto Contraste -->
+    <div class="infographic-white-panel">
+      <div class="infographic-inner-content">
+        
+        <div class="infographic-header">
+          <h4 class="infographic-main-title">ANÁLISE DE COBERTURA OPERACIONAL</h4>
+          <p class="infographic-description-text">Métricas consolidadas de atuação técnica e proficiência arquitetural aplicadas ao ecossistema de negócios.</p>
+        </div>
+
+        <!-- Grade de Barras Tridimensionais Coloridas Estilo Infográfico -->
+        <div class="metrics-infographic-list">
+          @for (metric of metrics(); track metric.label) {
+            <div
+              class="metric-infographic-row"
+              [class.architecture-metric]="metric.label === 'Arquitetura de Software'"
+              [class.governance-metric]="metric.label === 'Governança e Segurança'"
+              [class.agriculture-metric]="metric.label === 'Agronegócio'"
+              [class.integration-metric]="metric.label === 'Integração de Sistemas'"
+              [class.operations-metric]="metric.label === 'Pesquisa Operacional'"
+              [class.digital-metric]="metric.label === 'Produtos Digitais'">
+              
+              <span class="metric-label-text">{{ metric.label }}</span>
+              
+              <!-- Trilho da Barra com Sombra Interna Sutil -->
+              <div
+                class="bar-rail-bg"
+                role="progressbar"
+                [attr.aria-label]="metric.label"
+                [attr.aria-valuenow]="metric.percentage"
+                aria-valuemin="0"
+                aria-valuemax="100">
+                <!-- Barra Colorida Dinâmica com Gradiente Tridimensional Nativo -->
+                <div class="bar-color-fill" 
+                     [style.width.%]="metric.percentage">
+                  <!-- Esfera Tridimensional de Brilho no Extremidade da Barra -->
+                  <div class="bar-3d-sphere"></div>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>

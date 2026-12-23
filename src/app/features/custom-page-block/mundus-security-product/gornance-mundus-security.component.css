@@ -1,0 +1,15 @@
+.section { background: #fff; color: #000; }
+.eyebrow, .lead { color: #000; }
+.layout { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 48px; }
+.desktop-image { position: relative; }
+.desktop-image img { position: absolute; top: 0; left: 0; width: 100%; height: auto; max-height: 100%; aspect-ratio: 208 / 360; object-fit: contain; object-position: left top; }
+.content { display: flow-root; }
+.mobile-image { display: none; }
+ul { max-width: 850px; padding-left: 1.4rem; margin: 36px 0 0; }
+li { padding: 0 0 20px 8px; }
+li:last-child { padding-bottom: 0; }
+@media (max-width: 768px) {
+  .layout { grid-template-columns: 1fr; }
+  .desktop-image { display: none; }
+  .mobile-image { display: block; width: min(240px, 50vw); max-width: 100%; height: auto; margin: 0 auto; }
+}

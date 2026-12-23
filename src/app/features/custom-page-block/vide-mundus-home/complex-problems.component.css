@@ -1,0 +1,199 @@
+.problems-section {
+    position: relative;
+    isolation: isolate;
+    background: #898989;
+    color: #171717;
+    padding: 140px 24px;
+    width: 100%;
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.problems-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.problems-header {
+    --problems-subtitle-size: clamp(min(7vw, 5vh), calc(2.6vw + 1.8vh), min(10vw, 5.2vh));
+    text-align: left;
+    margin-bottom: 64px;
+}
+
+.problems-title {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: #000000;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.problems-image-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 24px;
+}
+
+.problems-image {
+    display: block;
+    width: min(100%, 300px);
+    height: auto;
+}
+
+.problems-subtitle,
+.problems-header-description {
+    margin: 24px 0 0;
+    font-family: 'Inter', sans-serif;
+    font-size: var(--problems-subtitle-size);
+    font-weight: 300;
+    color: #222222;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+}
+
+.problems-header-description {
+    font-size: calc(var(--problems-subtitle-size) * 0.75);
+}
+
+@media (width > 768px) {
+    .problems-header {
+        --problems-subtitle-size: clamp(min(4.9vw, 3.5vh), calc(1.82vw + 1.26vh), min(7vw, 3.64vh));
+    }
+}
+
+/* Timeline Horizontal baseada em Flexbox */
+.flow-timeline {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    gap: 48px;
+}
+
+.flow-node {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.node-card {
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    padding: 32px 24px;
+    width: 100%;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.01);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.node-card:hover {
+    border-color: #000000;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+}
+
+.node-id {
+    position: relative;
+    top: -8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    border: 1px solid currentColor;
+    border-radius: 12px;
+    padding: 0.4em 0.7em;
+    font-size: 0.68rem;
+    font-weight: 400;
+    font-family: monospace;
+    color: #595959;
+    letter-spacing: 0.12em;
+    margin-bottom: 4px;
+}
+
+.node-name {
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: #000000;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+}
+
+.node-desc {
+    font-size: 1rem;
+    font-weight: 300;
+    color: #666666;
+    line-height: 1.5;
+}
+
+/* Conectores Visuais (Linhas e Setinhas) */
+.flow-connector {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 8px);
+    width: 32px;
+    height: 16px;
+    transform: translateY(-50%);
+}
+
+.connector-arrow {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (max-width: 768px) {
+    .problems-section {
+        padding-inline: 8vw;
+    }
+    .problems-image-row {
+        justify-content: center;
+    }
+}
+
+/* 📱 Responsividade - Transforma a linha horizontal em um fluxo vertical no mobile */
+@media (max-width: 1024px) {
+    .flow-timeline {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-auto-rows: 1fr;
+        gap: 40px;
+    }
+    .flow-node {
+        width: 100%;
+        min-width: 0;
+    }
+    .node-card {
+        min-height: auto;
+    }
+    .flow-connector {
+        top: calc(100% + 8px);
+        left: 16px;
+        transform: rotate(90deg);
+    }
+}
+
+@media (max-width: 768px) {
+    .problems-image {
+        width: 50vw;
+    }
+    .flow-connector {
+        left: 50%;
+        transform: translateX(-50%) rotate(90deg);
+    }
+}

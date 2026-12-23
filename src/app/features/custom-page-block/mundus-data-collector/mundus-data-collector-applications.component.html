@@ -1,0 +1,17 @@
+<section class="section-applications">
+  <div class="container">
+    <h2 class="section-title">{{ content().title }}</h2>
+    @if (content().subtitle) {
+      <p class="section-subtitle">{{ content().subtitle }}</p>
+    }
+
+    <div class="applications-grid">
+      @for (app of content().features; track app.title) {
+        <article class="application-card">
+          <h3 class="card-title">{{ app.title }}</h3>
+          <p class="card-text">{{ app.text }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

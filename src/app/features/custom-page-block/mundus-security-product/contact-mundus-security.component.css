@@ -1,0 +1,106 @@
+.section {
+    --talk-title-color: #ffffff;
+    --talk-subtitle-color: #ffffff;
+    --talk-form-dark-color: #121212;    
+    background: #050505;
+    padding: 80px 24px 40px;
+    width: 100%;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+h4 {
+    margin: 120px 0 75px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: .8rem;
+    font-weight: 400;
+    letter-spacing: .2em;
+    color: var(--talk-title-color);
+    text-transform: uppercase;
+}
+
+h2 {
+    margin: 24px 0 75px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(min(7vw, 5vh), calc(2.6vw + 1.8vh), min(10vw, 5.2vh));
+    font-weight: 300;
+    color: var(--talk-subtitle-color);
+    line-height: 1.35;
+    letter-spacing: -.01em;
+}
+
+@media (width > 768px) {
+    h2 {
+        font-size: clamp(min(4.9vw, 3.5vh), calc(1.82vw + 1.26vh), min(7vw, 3.64vh));
+    }
+}
+
+.lead {
+    margin: 24px 0 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+
+    color: #a3a3a3;
+    line-height: 1.5;
+}
+
+p {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: #a3a3a3;
+    line-height: 1.5;
+}
+
+.divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 32px 0;
+}
+
+footer {
+    max-width: 300px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.location,
+.linkedin-inline-link {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  font-weight: 300;
+  color: #ffffff;
+  line-height: 1.5;
+}
+
+.linkedin-inline-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 36px auto 0;
+  padding-bottom: 4px;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.linkedin-inline-link svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.linkedin-inline-link:hover {
+  border-bottom-color: rgba(255, 255, 255, 0.5);
+  color: #a3a3a3;
+}
+
+.location {
+  margin: 12px auto 0;
+  width: fit-content;
+}

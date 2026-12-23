@@ -1,0 +1,21 @@
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">mundus security</p>
+    <h2>{{ content().title }}</h2>
+    @if (content().subtitle; as subtitle) { <p class="lead" [innerHTML]="subtitle"></p> }
+    @if (content().description; as description) { <p class="lead">{{ description }}</p> }
+    <ul class="steps">
+      @for (step of content().steps; track step.id) {
+        <li>
+          @if (icons.get(step.id); as icon) {
+            <img [ngSrc]="icon" width="64" height="64" alt="" />
+          }
+          <div>
+            <strong>{{ step.name }}</strong>
+            @if (step.description; as description) { <span>{{ description }}</span> }
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,98 @@
+SOBRE O DOCUMENTO DE INTEGRAÇÃO
+
+Agora vem a parte mais interessante.
+
+Depois de ler FluxoIntegracaoSistemasComVideMundusSecurity, eu não colocaria aquilo numa página pública.
+
+E isso pode parecer estranho.
+
+Mas é justamente porque gostei muito dele.
+
+O documento tem características de:
+
+onboarding técnico;
+documentação de integração;
+guia para equipe de desenvolvimento.
+
+Ele não tem características de marketing.
+
+E isso é ótimo.
+
+O QUE EU FARIA COM O BOTÃO "VER DOCUMENTAÇÃO"
+
+Hoje vejo três níveis possíveis.
+
+Nível 1 (Recomendação)
+
+Página de Documentação Pública
+
+Inspirada em:
+
+Stripe
+Vercel
+Clerk
+Auth0
+
+Menu lateral:
+
+Visão Geral
+
+O que é o Mundus Security
+
+Conceitos
+Identidade
+Aplicações
+Empresas
+Permissões
+Auditoria
+Primeira Integração
+
+Fluxo resumido
+
+Arquitetura
+
+Diagramas
+
+API Reference
+
+Swagger
+
+FAQ
+
+Perguntas frequentes
+
+E somente depois:
+
+Guia Técnico Completo
+
+com links para documentos como o que você enviou.
+
+FAQ
+
+Aliás...
+
+você acertou num ponto que eu considero muito forte.
+
+FAQ moderno.
+
+Não FAQ da década de 2000.
+
+Não:
+
+Esqueci minha senha.
+
+😂
+
+Mas:
+
+Preciso migrar meus usuários atuais?
+Posso integrar apenas uma aplicação?
+Preciso alterar meu banco de dados?
+O Mundus Security funciona com sistemas legados?
+É possível isolar permissões por empresa?
+Como funciona a auditoria das operações?
+Posso usar autenticação M2M?
+O sistema depende de Azure?
+É compatível com ambientes on-premises?
+
+Isso conversa muito bem com o material técnico que você produziu.

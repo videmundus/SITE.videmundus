@@ -1,0 +1,188 @@
+<app-fullscreen-menu></app-fullscreen-menu>
+
+@if (pageConfig()) {
+  <div class="docs-layout">
+    <!-- Barra Lateral Dinâmica (vinda do BD) -->
+    @if (sidebarNav(); as nav) {
+      <aside class="docs-sidebar" aria-label="Navegação do Estudo de Caso">
+        <div class="sidebar-header">
+          <span class="sidebar-product">{{ nav.productTitle }}</span>
+          <span class="sidebar-version">{{ nav.versionBadge }}</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          @for (group of nav.groups; track group.group) {
+            <div class="nav-group">
+              <span class="nav-group-title">{{ group.group }}</span>
+              <ul class="nav-list">
+                @for (item of group.items; track item.id) {
+                  <li>
+                    <button
+                      type="button"
+                      class="nav-item"
+                      [class.is-active]="activeSection() === item.id"
+                      (click)="scrollToSection(item.id)"
+                    >
+                      @switch (item.icon) {
+                        @case ('overview') {
+                          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                          </svg>
+                        }
+                        @case ('problem') {
+                          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 8v4l2.5 2.5" />
+                          </svg>
+                        }
+                        @case ('architecture') {
+                          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M4 6h16M4 12h16M4 18h10" />
+                          </svg>
+                        }
+                        @case ('table') {
+                          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <rect x="3" y="4" width="18" height="16" rx="2" />
+                            <path d="M3 10h18M9 4v16" />
+                          </svg>
+                        }
+                        @case ('simulations') {
+                          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M3 17l6-6 4 4 8-8" />
+                            <path d="M17 7h4v4" />
+                          </svg>
+                        }
+                        @case ('faq') {
+                          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5" />
+                            <circle cx="12" cy="17" r="0.8" fill="currentColor" />
+                          </svg>
+                        }
+                        @case ('methodology') {
+                          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
+                          </svg>
+                        }
+                      }
+                      <span>{{ item.label }}</span>
+                    </button>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+
+          <div class="nav-group nav-group-links">
+            <span class="nav-group-title">Navegação</span>
+            <ul class="nav-list">
+              <li>
+                <a [routerLink]="nav.backLink.route" class="nav-item nav-back-link">
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M19 12H5" />
+                    <path d="M12 19l-7-7 7-7" />
+                  </svg>
+                  <span>{{ nav.backLink.label }}</span>
+                </a>
+              </li>
+              <li>
+                <button type="button" class="nav-item nav-back-link" (click)="openLetsTalk()">
+                  <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                  </svg>
+                  <span>{{ nav.contactButtonLabel }}</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </aside>
+    }
+
+    <!-- Área Principal de Conteúdo -->
+    <main class="docs-content">
+      @if (overview(); as ov) {
+        <app-case-overview
+          [badge]="ov.badge"
+          [title]="ov.title"
+          [lead]="ov.lead"
+          [kpis]="ov.kpis"
+        ></app-case-overview>
+      }
+
+      @if (decisionProblem(); as dp) {
+        <app-case-decision-problem
+          [badge]="dp.badge"
+          [title]="dp.title"
+          [leadHtml]="dp.leadHtml"
+          [columns]="dp.columns"
+          [benchmarkTitle]="dp.benchmarkTitle"
+          [benchmarkTag]="dp.benchmarkTag"
+          [costBreakdown]="dp.costBreakdown"
+        ></app-case-decision-problem>
+      }
+
+      @if (modelingArchitecture(); as ma) {
+        <app-case-modeling-architecture
+          [badge]="ma.subtitle ?? '02. ARQUITETURA DA MODELAGEM E FLUXO DE DECISÃO'"
+          [title]="ma.title"
+          [steps]="ma.steps.map(s => ({
+            step: s.id,
+            title: s.name,
+            detail: s.language ?? '',
+            description: s.description ?? ''
+          }))"
+        ></app-case-modeling-architecture>
+      }
+
+      @if (productiveScenarios(); as ps) {
+        <app-case-productive-scenarios
+          [badge]="ps.badge"
+          [title]="ps.title"
+          [leadHtml]="ps.leadHtml"
+          [scenarios]="ps.scenarios"
+        ></app-case-productive-scenarios>
+      }
+
+      @if (progressiveSimulations(); as sim) {
+        <app-case-progressive-simulations
+          [badge]="sim.badge"
+          [title]="sim.title"
+          [lead]="sim.lead"
+          [simulations]="sim.simulations"
+        ></app-case-progressive-simulations>
+      }
+
+      @if (sensitivityAnalysis(); as faq) {
+        <app-case-sensitivity-analysis
+          [badge]="faq.subtitle ?? '05. ANÁLISE DE SENSIBILIDADE & TRADE-OFFS'"
+          [title]="faq.title"
+          [items]="faq.items"
+        ></app-case-sensitivity-analysis>
+      }
+
+      @if (methodologyNote(); as mn) {
+        <app-case-methodology-note
+          [badge]="mn.badge"
+          [title]="mn.title"
+          [lead]="mn.lead"
+          [premises]="mn.premises"
+          [disclaimer]="mn.disclaimer"
+          [bibliographySource]="mn.bibliographySource"
+        ></app-case-methodology-note>
+      }
+    </main>
+  </div>
+}
+
+<app-lets-talk-overlay
+  [isOpen]="isLetsTalkOpen()"
+  [content]="letsTalkContent"
+  (closed)="closeLetsTalk()"
+></app-lets-talk-overlay>

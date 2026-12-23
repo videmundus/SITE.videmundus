@@ -1,0 +1,92 @@
+:host {
+  display: block;
+}
+
+.doc-section {
+  scroll-margin-top: 96px;
+  padding-bottom: 72px;
+  margin-bottom: 72px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.section-eyebrow-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: #737373;
+}
+
+.section-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.doc-badge {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #737373;
+}
+
+.doc-h1 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #050505;
+  margin: 0 0 16px;
+}
+
+.doc-lead {
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: #555555;
+  margin: 0 0 28px;
+}
+
+.metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.metric-box.graphite-card {
+  background: #27272a;
+  border: 1px solid #3f3f46;
+  border-radius: 10px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.metric-box.graphite-card .metric-label {
+  font-size: 0.75rem;
+  color: #a1a1aa;
+}
+
+.metric-box.graphite-card .metric-value {
+  font-family: 'Orbitron', 'Consolas', 'Roboto', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #fafafa;
+}
+
+
+@media (max-width: 1100px) {
+  .metrics-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .metrics-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

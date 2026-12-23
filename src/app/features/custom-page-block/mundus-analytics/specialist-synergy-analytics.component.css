@@ -1,0 +1,49 @@
+.synergy-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 70vh;
+  background: #ffffff;
+  color: #09090b;
+  border-bottom: 1px solid #e4e4e7;
+}
+
+.synergy-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.section-title-xl {
+  font-size: clamp(1.75rem, 3.2vw, 2.95rem);
+}
+
+.synergy-subtitle {
+  font-size: clamp(1.95rem, 3.5vw, 3.45rem);
+  font-weight: 700;
+  color: #09090b;
+  margin: 1rem 0 0;
+}
+
+.synergy-body {
+  padding-left: 2rem;
+  border-left: 2px solid #09090b;
+}
+
+.synergy-description {
+  font-size: clamp(1.15rem, 1.6vw, 1.38rem);
+  line-height: 1.65;
+  color: #3f3f46;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .synergy-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .synergy-body {
+    padding-left: 1.25rem;
+  }
+}

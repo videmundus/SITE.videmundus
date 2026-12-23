@@ -1,0 +1,11 @@
+<section class="block-section limits-section">
+  <div class="block-container limits-layout">
+    <h2 class="section-title-xl">{{ content().title }}</h2>
+
+    <div class="narrative-stack">
+      @for (item of content().items; track $index) {
+        <p class="narrative-paragraph" [innerHTML]="getSafeHtml(item)"></p>
+      }
+    </div>
+  </div>
+</section>

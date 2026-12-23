@@ -1,0 +1,100 @@
+<section class="section-flow">
+  <div class="container">
+    <div class="flow-header">
+      <h2 class="section-title">{{ content().title }}</h2>
+      @if (content().subtitle) {
+        <p class="section-subtitle">{{ content().subtitle }}</p>
+      }
+      @if (content().description) {
+        <p class="section-description">{{ content().description }}</p>
+      }
+    </div>
+
+    <div class="linear-flow-stage" role="img" [attr.aria-label]="normalizedNodes().map(n => n.label).join(' para ')">
+      <!-- Grid sutil estilo Linear ao fundo -->
+      <div class="linear-ambient-grid" aria-hidden="true"></div>
+
+      <div class="flow-track">
+        @for (node of normalizedNodes(); track node.label; let isLast = $last; let idx = $index) {
+          <div class="flow-node" [style.--node-delay]="(idx * 0.72) + 's'">
+            <div class="node-icon-shell">
+              <span class="node-halo"></span>
+
+              @if (node.customImage) {
+                <img [src]="node.customImage" [alt]="node.label" class="custom-node-img" />
+              } @else {
+                @switch (node.iconKey) {
+                  <!-- 1. CAMPO (Origem / Pin & Horizonte) -->
+                  @case ('field') {
+                    <svg viewBox="0 0 24 24" class="linear-icon" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
+                      <circle cx="12" cy="11" r="2" />
+                      <path d="M4 21h16" stroke-opacity="0.45" />
+                    </svg>
+                  }
+
+                  <!-- 2. DISPOSITIVO (Coletor / Terminal Offline) -->
+                  @case ('device') {
+                    <svg viewBox="0 0 24 24" class="linear-icon" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="6" y="3" width="12" height="18" rx="2.5" />
+                      <path d="M10 6h4" stroke-opacity="0.5" />
+                      <circle cx="12" cy="17.5" r="0.8" fill="currentColor" />
+                    </svg>
+                  }
+
+                  <!-- 3. SINCRONIZAÇÃO (Transmissão Segura) -->
+                  @case ('sync') {
+                    <svg viewBox="0 0 24 24" class="linear-icon" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 11A8.1 8.1 0 0 0 4.5 9M4 5v4h4" />
+                      <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" />
+                    </svg>
+                  }
+
+                  <!-- 4. PLATAFORMA (Camadas de Dados & Governança) -->
+                  @case ('platform') {
+                    <svg viewBox="0 0 24 24" class="linear-icon" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="12 3 21 8 12 13 3 8 12 3" />
+                      <polyline points="3 12.5 12 17.5 21 12.5" stroke-opacity="0.75" />
+                      <polyline points="3 17 12 22 21 17" stroke-opacity="0.45" />
+                    </svg>
+                  }
+
+                  <!-- 5. DECISÃO (Inteligência & Direção) -->
+                  @case ('decision') {
+                    <svg viewBox="0 0 24 24" class="linear-icon" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="8" stroke-opacity="0.45" />
+                      <circle cx="12" cy="12" r="3" />
+                      <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+                    </svg>
+                  }
+
+                  <!-- FALLBACK -->
+                  @default {
+                    <svg viewBox="0 0 24 24" class="linear-icon" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <circle cx="12" cy="12" r="4" />
+                    </svg>
+                  }
+                }
+              }
+            </div>
+
+            <div class="node-meta">
+              <span class="node-step">0{{ idx + 1 }}</span>
+              <span class="node-label">{{ node.label }}</span>
+            </div>
+          </div>
+
+          @if (!isLast) {
+            <div class="flow-connector">
+              <div class="connector-line"></div>
+              <div
+                class="luminous-pulse"
+                [style.animation-delay]="(idx * 0.72) + 's'"
+              ></div>
+            </div>
+          }
+        }
+      </div>
+    </div>
+  </div>
+</section>

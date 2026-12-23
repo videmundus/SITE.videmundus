@@ -1,0 +1,49 @@
+:host {
+  display: block;
+  background-color: #050505;
+  color: #f4f4f5;
+  font-family: inherit;
+  --page-content-max-width: 780px;
+  --page-gutter-x: clamp(24px, 6vw, 48px);  
+}
+
+.collector-page {
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;  
+}
+
+.collector-page > * {
+  width: 100%;
+}
+
+.state-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.loading-pulse {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #ffffff;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.error-text {
+  font-size: 1.1rem;
+  color: #d4d4d8;
+  margin: 0;
+  text-align: center;
+} 

@@ -1,0 +1,217 @@
+
+.menu-toggle{
+    position:fixed;
+    top:28px;
+    right:28px;
+    width:42px;
+    height:42px;
+    border:none;
+    background:none;
+    cursor:pointer;
+    z-index:9999;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:5px;
+}
+
+
+.menu-toggle span{
+    display:block;
+    width:22px;
+    height:1px;
+    background:#d2d2d2;
+    margin-left:auto;
+    transition:.4s;
+}
+
+
+.menu-toggle.active span:nth-child(1){
+    transform:
+        rotate(45deg)
+        translate(4px,4px);
+}
+
+
+.menu-toggle.active span:nth-child(2){
+    opacity:0;
+}
+
+
+.menu-toggle.active span:nth-child(3){
+    transform:
+        rotate(-45deg)
+        translate(5px,-5px);
+}
+
+
+.fullscreen-menu{
+    position:fixed;
+    inset:0;
+    background:
+        rgba(0,0,0,.78);
+    backdrop-filter:
+        blur(18px);
+    -webkit-backdrop-filter:
+        blur(18px);
+    opacity:0;
+    visibility:hidden;
+    transition:
+        opacity .32s ease,
+        visibility 0s linear .32s;
+    z-index:8000;
+}
+
+
+.fullscreen-menu.open{
+    opacity:1;
+    visibility:visible;
+    transition:
+        opacity .32s ease,
+        visibility 0s;
+}
+
+
+.menu-content{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    height:100%;
+    width:min(
+        600px,
+        100%
+    );
+    margin:auto;
+    padding:8vw;
+    opacity:0;
+    transform:translateX(10px);
+    transition:
+        opacity .28s ease,
+        transform .32s ease;
+}
+
+.fullscreen-menu.open .menu-content{
+    opacity:1;
+    transform:translateX(0);
+}
+
+@media (prefers-reduced-motion:reduce){
+    .fullscreen-menu,
+    .menu-content{
+        transition:none;
+    }
+}
+
+
+.menu-label{
+    display:block;
+    margin-bottom:16px;
+    font-size:.75rem;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:#8e8e8e;
+}
+
+
+.menu-section a{
+    display:block;
+    margin-left:1rem;
+    color:white;
+    text-decoration:none;
+    font-family:'Roboto',sans-serif;
+    font-size:clamp(
+        1.4rem,
+        1.5vw,
+        2rem
+    );
+    font-weight:300;
+    letter-spacing:.02em;
+    line-height:1.8;
+    margin-bottom:12px;
+    transition:.3s;
+}
+
+.menu-section:first-child > a:nth-of-type(-n+3){
+    box-sizing:border-box;
+    max-width:520px;
+    padding:.75rem 1rem;
+    border:1px solid rgba(255,255,255,.16);
+    border-radius:8px;
+    background:rgba(255,255,255,.05);
+}
+
+.menu-section:not(:first-child) > a{
+    box-sizing:border-box;
+    max-width:520px;
+    margin-left:1rem;
+    padding:.75rem 1rem;
+    border:1px solid rgba(255,255,255,.16);
+    border-radius:8px;
+    background:rgba(255,255,255,.05);
+    transition:.3s;
+}
+
+.menu-section:first-child > a:nth-of-type(-n+3)::after{
+    display:block;
+    color:#9f9f9f;
+    font-size:.90rem;
+    margin-top:6px;
+    line-height:1.5;
+    letter-spacing:0;
+}
+
+.menu-section:first-child > a:nth-of-type(1)::after{
+    content:"Identidade e Governança";
+}
+
+.menu-section:first-child > a:nth-of-type(2)::after{
+    content:"Coletor de Dados Florestais - Árvores e Auditoria de Cargas";
+}
+
+.menu-section:first-child > a:nth-of-type(3)::after{
+    content:"Utlização de pesquisa operacional para planejamento de safras";
+}
+
+
+.menu-section a:hover{
+    opacity:.65;
+}
+
+.menu-section:first-child > a:nth-of-type(-n+3):hover,
+.menu-section:not(:first-child) > a:hover{
+    opacity:1;
+    border-color:rgba(255,255,255,.32);
+    background:
+        rgba(255,255,255,.09);
+}
+
+
+.menu-section:not(:first-child) > a::after{
+    display:block;
+    color:#9f9f9f;
+    font-size:.90rem;
+    margin-top:6px;
+    line-height:1.5;
+    letter-spacing:0;
+    white-space:pre-line;
+}
+
+.menu-section:not(:first-child) > a:nth-of-type(1)::after{
+    content:"BackOffice\A Suporte a Usuários\A Administração Corporativa";
+}
+
+.menu-section:not(:first-child) > a:nth-of-type(2)::after{
+    content:"Arquitetura, performance e governança";
+}
+
+.menu-section:not(:first-child) > a:nth-of-type(3)::after{
+    content:"Guias, APIs e materiais técnicos";
+}
+
+.menu-section:not(:first-child) > a:nth-of-type(4)::after{
+    content:"Vamos conversar";
+}
+
+.menu-section:not(:first-child) > a:nth-of-type(5)::after{
+    content:"Nossa visão de tecnologia";
+}

@@ -1,0 +1,47 @@
+.block-container {
+  @apply relative overflow-hidden rounded-[28px] border border-slate-800 bg-slate-950/80 p-6 shadow-[0_0_0_1px_rgba(148,163,184,0.06)] sm:p-8;
+}
+
+.block-glow {
+  @apply absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.12),_transparent_30%)];
+}
+
+.block-content {
+  @apply relative;
+}
+
+.block-header {
+  @apply flex items-center justify-between gap-4 border-b border-slate-800 pb-4;
+}
+
+.block-eyebrow {
+  @apply text-xs font-medium uppercase tracking-[0.26em] text-slate-400;
+}
+
+.block-title {
+  @apply mt-3 text-2xl font-semibold tracking-tight text-white;
+}
+
+.block-icon {
+  @apply flex h-11 w-11 items-center justify-center rounded-full border border-cyan-400/30 bg-cyan-500/10 text-cyan-200;
+}
+
+.block-icon-glyph {
+  @apply text-lg;
+}
+
+.card-grid {
+  @apply mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3;
+}
+
+.card-item {
+  @apply rounded-2xl border border-slate-800 bg-slate-900/80 p-4 transition duration-200 hover:border-slate-700 hover:bg-slate-900;
+}
+
+.card-index {
+  @apply mb-4 flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700 bg-slate-950 text-sm font-semibold text-cyan-300;
+}
+
+.card-text {
+  @apply text-base leading-7 text-slate-200;
+}

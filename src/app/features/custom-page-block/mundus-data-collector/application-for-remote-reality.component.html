@@ -1,0 +1,41 @@
+<section class="section-remote">
+  <div class="container narrow-container">
+    <div class="remote-header">
+      <h2 class="section-title">{{ content().title }}</h2>
+      @if (content().subtitle) {
+        <p class="remote-lead">{{ content().subtitle }}</p>
+      }
+    </div>
+
+    <!-- PAINEL CENTRAL COM A ILUSTRAÇÃO E OS 5 AMBIENTES EMPILHADOS NO VÃO CENTRAL -->
+    <div class="remote-panel">
+      <div
+        class="panel-watermark"
+        style="background-image: url('images/remote.reality.png');"
+        aria-hidden="true"
+      ></div>
+
+      <div class="panel-content">
+        <div class="environments-column">
+          @for (point of content().points; track $index) {
+            @if (point.length <= 22) {
+              <div class="environment-row">
+                <span class="env-dot"></span>
+                <span class="env-text">{{ point }}</span>
+              </div>
+            }
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- FRASES DE IMPACTO FORA DO BOX E COM FONTE MAIOR -->
+    <div class="remote-manifesto">
+      @for (point of content().points; track $index) {
+        @if (point.length > 22) {
+          <p>{{ point }}</p>
+        }
+      }
+    </div>
+  </div>
+</section>

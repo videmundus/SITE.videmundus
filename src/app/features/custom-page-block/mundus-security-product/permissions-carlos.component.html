@@ -1,0 +1,115 @@
+<!-- <section class="section">
+  <div class="container">
+    <p class="eyebrow">Mundus Security</p>
+    <h2>{{ content().title }}</h2>
+    @if (content().subtitle; as subtitle) { <p class="lead">{{ subtitle }}</p> }
+    @if (content().description; as description) { <p>{{ description }}</p> }
+    <ol class="tree">
+      @for (node of nodes(); track node.code) {
+        <li class="tree-item" [style.--level]="node.level">
+          <div class="node">
+            @if (node.image; as image) { <img [src]="image" alt="" width="56" height="56" /> }
+            <div>
+              <strong>{{ node.name }}</strong>
+              @if (node.description; as description) { <span>{{ description }}</span> }
+              @if (node.parentName; as parentName) { <span class="parent">Vinculado a {{ parentName }}</span> }
+            </div>
+          </div>
+        </li>
+      }
+    </ol>
+  </div>
+</section> -->
+
+<section class="treeview-section">
+  <div class="treeview-container">
+    
+    <header class="treeview-header">
+      <span class="treeview-eyebrow">mundus security</span>
+      <h2 class="treeview-title">{{ content().title }}</h2>
+      @if (content().subtitle; as subtitle) {
+        <p class="treeview-subtitle">{{ subtitle }}</p>
+      }
+      @if (content().description; as description) {
+        <p class="treeview-description">{{ description }}</p>
+      }
+    </header>
+
+    <!-- Palco Arquitetural 3D -->
+    <div class="org-stage" [class.has-selection]="activeAppCode() !== null">
+      
+      <!-- NÍVEL 0: EMPRESA -->
+      @if (companyNode(); as company) {
+        <div class="node-card level-company">
+          <div class="node-icon-ring">
+            <img [src]="company.image" [alt]="company.name" />
+          </div>
+          <div class="node-info">
+            <span class="node-badge">TENANT / EMPRESA</span>
+            <h3 class="node-name">{{ company.name }}</h3>
+            <p class="node-desc">{{ company.description }}</p>
+          </div>
+        </div>
+        <div class="connector-vertical primary"></div>
+      }
+
+      <!-- NÍVEL 1: COLABORADOR -->
+      @if (userNode(); as user) {
+        <div class="node-card level-user">
+          <div class="node-icon-ring user-ring">
+            <img [src]="user.image" [alt]="user.name" />
+          </div>
+          <div class="node-info">
+            <span class="node-badge">IDENTIDADE ÚNICA</span>
+            <h3 class="node-name">{{ user.name }}</h3>
+            <p class="node-desc">{{ user.description }}</p>
+          </div>
+        </div>
+        <div class="connector-vertical primary"></div>
+      }
+
+      <!-- BARRAMENTO HORIZONTAL DE DISTRIBUIÇÃO -->
+      <div class="branches-grid">
+        @for (branch of appBranches(); track branch.app.code) {
+          <div 
+            class="branch-column"
+            [class.is-active]="activeAppCode() === branch.app.code"
+            (mouseenter)="setHover(branch.app.code)"
+            (mouseleave)="setHover(null)">
+            
+            <!-- Conector superior do ramo -->
+            <div class="branch-stem"></div>
+
+            <!-- NÍVEL 2: APLICAÇÃO -->
+            <div class="node-card level-app" [attr.data-role]="branch.app.name">
+              <div class="app-header">
+                <img [src]="branch.app.image" [alt]="branch.app.name" class="app-icon" />
+                <span class="app-tag">APLICAÇÃO</span>
+              </div>
+              <h4 class="app-name">{{ branch.app.name }}</h4>
+              <p class="app-desc">{{ branch.app.description }}</p>
+            </div>
+
+            <!-- Conector entre App e Role -->
+            <div class="connector-vertical secondary"></div>
+
+            <!-- NÍVEL 3: PERMISSÃO (ROLE) -->
+            @if (branch.role; as role) {
+              <div class="node-card level-role" [attr.data-role]="role.name">
+                <div class="role-icon-box">
+                  <img [src]="role.image" [alt]="role.name" />
+                </div>
+                <div class="role-details">
+                  <span class="role-code">{{ role.name }}</span>
+                  <span class="role-desc">{{ role.description }}</span>
+                </div>
+              </div>
+            }
+
+          </div>
+        }
+      </div>
+
+    </div>
+  </div>
+</section>

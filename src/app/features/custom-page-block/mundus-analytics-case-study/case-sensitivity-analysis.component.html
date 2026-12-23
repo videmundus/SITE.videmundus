@@ -1,0 +1,32 @@
+<section id="analise-sensibilidade" class="doc-section">
+  <div class="section-eyebrow-row">
+    <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5" />
+      <circle cx="12" cy="17" r="0.8" fill="currentColor" />
+    </svg>
+    <span class="doc-badge">{{ badge() }}</span>
+  </div>
+
+  <h2 class="doc-h2-title">{{ title() }}</h2>
+
+  <div class="faq-list">
+    @for (item of items(); track item.question; let i = $index) {
+      <div class="faq-item" [class.is-open]="openFaqIndex() === i">
+        <button type="button" class="faq-trigger" (click)="toggleFaq(i)">
+          <div class="faq-question-group">
+            <span class="faq-category">{{ item.category }}</span>
+            <span class="faq-question">{{ item.question }}</span>
+          </div>
+          <span class="faq-icon">{{ openFaqIndex() === i ? '−' : '+' }}</span>
+        </button>
+
+        @if (openFaqIndex() === i) {
+          <div class="faq-answer">
+            <p>{{ item.answer }}</p>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,17 @@
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">mundus security</p>
+    <h2>{{ content().title }}</h2>
+    @if (content().subtitle; as subtitle) { <p class="lead">{{ subtitle }}</p> }
+    @if (content().description; as description) { <p>{{ description }}</p> }
+    <div class="scenarios">
+      @for (feature of content().features; track $index) {
+        <article [style.background-color]="content().backgroundColorForFeatures || '#FFF'">
+          <h3 [style.color]="feature.titleColor">{{ feature.title }}</h3>
+          <p>{{ feature.text }}</p>
+          <a [routerLink]="['/']" [fragment]="'lets-talk'" [attr.aria-label]="'Saiba mais: ' + feature.title">Saiba mais</a>
+        </article>
+      }
+    </div>
+  </div>
+</section>

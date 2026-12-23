@@ -1,0 +1,18 @@
+<section class="block-section modelable-section">
+  <div class="block-container">
+    <div class="modelable-header">
+      <h2 class="section-title-xl">{{ content().title }}</h2>
+    </div>
+
+    <div class="bento-showcase">
+      @for (item of modelItems(); track item.code) {
+        <article class="bento-card" [class.bento-featured]="item.featured">
+          <h3 class="bento-label">{{ item.label }}</h3>
+          <div class="bento-axis" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

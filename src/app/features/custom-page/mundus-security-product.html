@@ -1,0 +1,47 @@
+<app-fullscreen-menu />
+
+<main>
+  @if (pageResource.isLoading()) {
+    <p class="page-status" role="status">Carregando mundus security...</p>
+  
+  } @else if (pageResource.error()) {
+    <p class="page-status" role="alert">Não foi possível carregar a página mundus security. Tente novamente.</p>
+  
+  } @else if (pageResource.hasValue()) {  
+    @if (intro(); as content) { 
+      <app-intro-mundus-security [content]="content" /> 
+    }
+    
+    @if (purpose(); as content) { 
+      <app-purpose-mundus-security [content]="content" /> 
+    }
+    
+    @if (beyondLogin(); as content) {
+       <app-beyond-the-login [content]="content" /> 
+    }
+    
+    @if (permissions(); as content) { 
+      <app-permissions-carlos [content]="content" /> 
+    }
+    
+    @if (governance(); as content) { 
+      <app-gornance-mundus-security [content]="content" /> 
+    }
+    
+    @if (auditory(); as content) { 
+      <app-auditory-mundus-security [content]="content" /> 
+    }
+    
+    @if (scenarios(); as content) { 
+      <app-scenario-of-real-world-problems [content]="content" /> 
+    }
+    
+    @if (architecture(); as content) { 
+      <app-architecture-mundus-security [content]="content" /> 
+    }
+    
+    @if (contact(); as content) { 
+      <app-contact-mundus-security [content]="content" /> 
+    }
+  }
+</main>

@@ -1,0 +1,43 @@
+<!-- CONTÊINER PRINCIPAL DA HOME -->
+<main class="home-wrapper">
+  <!-- O menu flutua de forma independente por cima do Hero e dos blocos -->
+  <app-fullscreen-menu /> 
+
+  <!-- 🏛️ BLOCO 1: VIDE MUNDUM NOVIS OCULIS -->
+  <section class="hero-latim-section">
+    <div class="hero-latim-content">
+      <div class="logo-animation-wrapper">
+        <img class="logo-globe" src="images/videmundus.globe.300dpi.png" alt="Vide Mundus Globe" />
+      </div>
+      <h1 class="latim-headline">vide mundum novis oculis</h1>
+      <p class="latim-subheadline">Veja o mundo com novos olhos.</p>
+    </div>
+    <!-- INDICADOR VISUAL DE SCROLL -->
+    <div class="scroll-arrow" aria-hidden="true">↓</div>
+  </section>
+
+  <!-- BLOCO 2: ECOSSISTEMA MUNDUS (link-features-grid) -->
+  @if (ecosystemBlock(); as contentData) {
+    <app-mundus-ecosystem [content]="contentData" />
+  }
+
+  <!-- BLOCO 3: COMO ENXERGAMOS PROBLEMAS COMPLEXOS (Fundo Cinza Claro) -->
+  @if (complexProblemsContent(); as contentData) {
+    <app-complex-problems [content]="contentData" />
+  }
+
+  <!-- BLOCO 4: EXPERIÊNCIA APLICADA (Consultoria Especializada) -->
+  @if (appliedExperienceContent(); as contentData) {
+    <app-applied-experience [content]="contentData" />
+  }
+
+  <!-- 🎯 BLOCO 4: TRAJETÓRIA CORPORATIVA -->
+  @if (trajectoryContent(); as contentData) {
+    <app-trajectory [content]="contentData" />
+  }
+
+  <!-- 🎯 BLOCO 5: VAMOS CONVERSAR? -->
+  @if (letsTalkContent(); as contentData) {
+    <app-lets-talk [content]="contentData" />
+  }
+</main>

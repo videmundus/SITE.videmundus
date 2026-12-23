@@ -1,0 +1,13 @@
+:host {
+  display: block;
+}
+.analytics-page {
+  background: #FAFAFA;
+  color: #111;
+}
+.page-status {
+  min-height: 50vh;
+  padding: 8rem 2rem;
+  text-align: center;
+  color: #555;
+}

@@ -1,0 +1,86 @@
+<section class="block-section constraints-section">
+  <div class="block-container">
+    <h2 class="section-title-xl">{{ content().title }}</h2>
+
+    <div class="constraints-grid">
+      @for (chain of chains(); track chain.code) {
+        <article class="constraint-card">
+          <!-- Gráfico de P.O.: Região Viável & Deslocamento da Restrição -->
+          <div class="po-chart-box">
+            <span class="po-equation">{{ chain.equationLabel }}</span>
+
+            <svg class="po-svg" viewBox="0 0 260 170" role="img" [attr.aria-label]="chain.rootName">
+              <!-- Eixos Cartesianos X1 / X2 -->
+              <line x1="28" y1="142" x2="242" y2="142" class="axis-line" />
+              <line x1="28" y1="142" x2="28" y2="16" class="axis-line" />
+              <text x="234" y="156" class="axis-text">x₁</text>
+              <text x="12" y="24" class="axis-text">x₂</text>
+
+              @if (chain.chartVariant === 'budget') {
+                <!-- Região Viável Original (Tracejada) -->
+                <polygon points="28,142 28,38 145,38 210,105 210,142" class="feasible-old" />
+                <!-- Região Viável Reduzida após corte orçamentário -->
+                <polygon points="28,142 28,68 108,68 158,118 158,142" class="feasible-new" />
+                <!-- Reta de Restrição Original -->
+                <line x1="115" y1="18" x2="232" y2="135" class="constraint-line-old" />
+                <!-- Nova Reta de Restrição (Deslocada para dentro) -->
+                <line x1="78" y1="38" x2="182" y2="142" class="constraint-line-new" />
+                <!-- Vetor de Deslocamento do Ótimo -->
+                <line x1="145" y1="38" x2="108" y2="68" class="shift-vector" />
+                <circle cx="145" cy="38" r="4.5" class="optimum-old" />
+                <circle cx="108" cy="68" r="5.5" class="optimum-new" />
+                <text x="152" y="36" class="point-label-old">Z₀*</text>
+                <text x="80" y="62" class="point-label-new">Z₁*</text>
+              } @else if (chain.chartVariant === 'water') {
+                <!-- Região Viável Original -->
+                <polygon points="28,142 28,32 130,32 215,95 215,142" class="feasible-old" />
+                <!-- Região Viável com restrição hídrica (inclinação alterada) -->
+                <polygon points="28,142 28,74 115,86 195,142" class="feasible-new" />
+                <line x1="20" y1="30" x2="235" y2="105" class="constraint-line-old" />
+                <line x1="20" y1="72" x2="210" y2="148" class="constraint-line-new" />
+                <line x1="130" y1="32" x2="115" y2="86" class="shift-vector" />
+                <circle cx="130" cy="32" r="4.5" class="optimum-old" />
+                <circle cx="115" cy="86" r="5.5" class="optimum-new" />
+                <text x="138" y="30" class="point-label-old">Z₀*</text>
+                <text x="123" y="84" class="point-label-new">Z₁*</text>
+              } @else {
+                <!-- Região Viável Original -->
+                <polygon points="28,142 28,36 160,36 218,142" class="feasible-old" />
+                <!-- Região Viável com restrição de insumos (corte vertical) -->
+                <polygon points="28,142 28,36 122,36 122,142" class="feasible-new" />
+                <line x1="160" y1="18" x2="225" y2="148" class="constraint-line-old" />
+                <line x1="122" y1="18" x2="122" y2="148" class="constraint-line-new" />
+                <line x1="160" y1="36" x2="122" y2="36" class="shift-vector" />
+                <circle cx="160" cy="36" r="4.5" class="optimum-old" />
+                <circle cx="122" cy="36" r="5.5" class="optimum-new" />
+                <text x="167" y="34" class="point-label-old">Z₀*</text>
+                <text x="94" y="32" class="point-label-new">Z₁*</text>
+              }
+            </svg>
+
+            <div class="po-legend">
+              <span><i class="dot-old"></i> Cenário Base (Z₀*)</span>
+              <span><i class="dot-new"></i> Nova Restrição (Z₁*)</span>
+            </div>
+          </div>
+
+          <!-- Cascata Textual da Restrição -->
+          <div class="cascade-flow">
+            <div class="cascade-root">{{ chain.rootName }}</div>
+
+            @for (step of chain.steps; track $index) {
+              <div class="cascade-arrow" aria-hidden="true">↓</div>
+              <div class="cascade-step" [class.cascade-final]="$last">
+                {{ step }}
+              </div>
+            }
+          </div>
+        </article>
+      }
+    </div>
+
+    @if (content().description) {
+      <p class="constraints-closing">{{ content().description }}</p>
+    }
+  </div>
+</section>

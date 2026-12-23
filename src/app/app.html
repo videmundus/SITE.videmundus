@@ -1,0 +1,8 @@
+<router-outlet></router-outlet>
+
+<!-- Formulário global para contato via email -->
+<app-lets-talk-overlay
+  [isOpen]="letsTalkOverlay.isOpen()"
+  [content]="letsTalkOverlay.content()"
+  (closed)="letsTalkOverlay.close()">
+</app-lets-talk-overlay>

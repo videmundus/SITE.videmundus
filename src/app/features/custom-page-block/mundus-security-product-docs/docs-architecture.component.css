@@ -1,0 +1,256 @@
+/* docs-architecture.component.css */
+.doc-h2 {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #737373;
+  margin: 0 0 24px;
+}
+
+.arch-columns {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.arch-panel {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 28px;
+}
+
+.arch-panel.dark {
+  background: #0a0a0a;
+  border-color: #262626;
+  color: #f5f5f5;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #efefef;
+}
+
+.arch-panel.dark .panel-header {
+  border-bottom-color: #222222;
+}
+
+.panel-header h3 {
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.panel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.panel-dot.human {
+  background: #3b82f6;
+}
+
+.panel-dot.machine {
+  background: #10b981;
+}
+
+.flow-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.flow-item h4 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.flow-item p {
+  font-size: 0.875rem;
+  font-weight: 300;
+  line-height: 1.55;
+  color: #555555;
+  margin: 0;
+}
+
+.arch-panel.dark .flow-item p {
+  color: #a3a3a3;
+}
+
+.section-eyebrow-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  color: #737373;
+}
+
+.section-eyebrow-row .doc-h2 {
+  margin: 0;
+}
+
+.section-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.sub-eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #666666;
+  margin: 48px 0 20px;
+}
+
+/* Fluxograma Vertical Estilizado */
+.diagram-pipeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.pipeline-node {
+  display: flex;
+  gap: 16px;
+}
+
+.node-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.node-step {
+  font-size: 0.75rem;
+  font-weight: 600;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #18181b;
+  color: #fafafa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.node-line {
+  width: 2px;
+  flex-grow: 1;
+  background: #d4d4d8;
+  min-height: 20px;
+}
+
+.node-card {
+  flex-grow: 1;
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 14px;
+}
+
+.node-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.node-actor {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #09090b;
+}
+
+.node-pill {
+  font-size: 0.7rem;
+  background: #f4f4f5;
+  color: #3f3f46;
+  border: 1px solid #e4e4e7;
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+
+.node-action {
+  font-size: 0.875rem;
+  font-weight: 300;
+  color: #52525b;
+  margin: 0;
+}
+
+/* Tabela de Responsabilidades */
+.table-scroll {
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 12px;
+}
+
+.resp-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.85rem;
+}
+
+.resp-table th {
+  background: #18181b;
+  color: #fafafa;
+  font-weight: 500;
+  padding: 14px 18px;
+  font-size: 0.8rem;
+}
+
+.resp-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid #f4f4f5;
+  color: #3f3f46;
+}
+
+.resp-table tr:last-child td {
+  border-bottom: none;
+}
+
+.col-feature {
+  font-weight: 400;
+  color: #18181b;
+}
+
+.status-pill {
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: #f4f4f5;
+  color: #71717a;
+}
+
+.status-pill.is-yes {
+  background: #18181b;
+  color: #fafafa;
+}
+
+
+@media (max-width: 768px) {
+  .arch-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .node-card,
+  .arch-panel,
+  .table-scroll {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}

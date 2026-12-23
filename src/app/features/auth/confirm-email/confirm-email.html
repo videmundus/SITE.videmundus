@@ -1,0 +1,95 @@
+<section class="auth-page">
+  <div class="auth-container">
+    <header class="auth-header">
+      <a routerLink="/pages/vide-mundus-home" class="brand-link">vide mundus</a>
+      <h1>Validação de Conta - Confirmar e-mail</h1>
+      <p class="lead">
+        Insira o código de segurança de 6 dígitos enviado para a sua caixa de entrada.
+      </p>
+    </header>
+
+    @if (errorMessage(); as error) {
+      <div class="alert alert-error" role="alert">
+        {{ error }}
+      </div>
+    }
+
+    @if (statusMessage(); as info) {
+      <div class="alert alert-success" role="status">
+        {{ info }}
+      </div>
+    }
+
+    @if (!confirmed()) {
+      <form [formGroup]="form" (ngSubmit)="onConfirm()" class="auth-form" novalidate>
+        <div class="field-group">
+          <label for="confirm-email">E-mail cadastrado</label>
+          <input
+            id="confirm-email"
+            type="email"
+            formControlName="email"
+            autocomplete="off"
+            placeholder="nome@empresa.com"
+          />
+          @if (form.controls.email.touched && form.controls.email.invalid) {
+            <span class="field-error">Informe um endereço de e-mail válido.</span>
+          }
+        </div>
+
+        <div class="field-group">
+          <div class="label-row">
+            <label for="security-code">Código de 6 dígitos</label>
+            <button
+              type="button"
+              class="inline-action"
+              [disabled]="isResending()"
+              (click)="onResendCode()"
+            >
+              {{ isResending() ? 'Reenviando...' : 'Reenviar novo código' }}
+            </button>
+          </div>
+
+          <input
+            id="security-code"
+            type="text"
+            inputmode="numeric"
+            maxlength="6"
+            formControlName="code"
+            (input)="onCodeInput($event)"
+            autocomplete="one-time-code"
+            placeholder="000000"
+            class="code-input"
+          />
+
+          @if (form.controls.code.touched && form.controls.code.invalid) {
+            <span class="field-error">Digite os 6 dígitos numéricos enviados por e-mail.</span>
+          }
+        </div>
+
+        <div class="buttons-group">
+          <button type="submit" class="btn-primary" [disabled]="isConfirming()">
+            {{ isConfirming() ? 'Validando código...' : 'Confirmar código' }}
+          </button>
+
+          <a
+            routerLink="/login"
+            [queryParams]="{ returnUrl: returnUrl(), email: form.controls.email.value || null }"
+            class="btn-back"
+          >
+            Voltar para o login
+          </a>
+        </div>
+      </form>
+    } @else {
+      <div class="buttons-group">
+        <button type="button" class="btn-primary" (click)="goToLogin()">
+          Entrar na minha conta
+        </button>
+      </div>
+    }
+  </div>
+
+  <footer class="auth-footer">
+    <p>© 2026 vide mundus — Uberlândia • MG • Brasil</p>
+  </footer>
+</section>

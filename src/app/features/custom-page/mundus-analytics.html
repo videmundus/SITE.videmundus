@@ -1,0 +1,45 @@
+<app-fullscreen-menu></app-fullscreen-menu>
+
+<main class="analytics-page">
+  @if (pageResource.isLoading()) {
+    <section class="page-status" aria-busy="true">
+      <p>Carregando mundus analytics...</p>
+    </section>
+  } @else if (pageResource.error()) {
+    <section class="page-status">
+      <p>Não foi possível carregar o conteúdo desta página no momento.</p>
+    </section>
+  } @else {
+    @if (hero(); as contentData) {
+      <app-intro-mundus-analytics [content]="contentData" />
+    }
+
+    @if (decisionLimits(); as contentData) {
+      <app-decision-limits-analytics [content]="contentData" />
+    }
+
+    @if (methodologyFlow(); as contentData) {
+      <app-methodology-flow-analytics [content]="contentData" />
+    }
+
+    @if (modelableDomains(); as contentData) {
+      <app-what-can-be-modeled-analytics [content]="contentData" />
+    }
+
+    @if (constraintImpact(); as contentData) {
+      <app-constraint-impact-analytics [content]="contentData" />
+    }
+
+    @if (mathModel(); as contentData) {
+      <app-math-model-analytics [content]="contentData" />
+    }
+
+    @if (specialistSynergy(); as contentData) {
+      <app-specialist-synergy-analytics [content]="contentData" />
+    }
+
+    @if (contact(); as contentData) {
+      <app-contact-analytics [content]="contentData" />
+    }
+  }
+</main>

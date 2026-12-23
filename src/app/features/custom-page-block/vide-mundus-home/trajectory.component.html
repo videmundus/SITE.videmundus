@@ -1,0 +1,34 @@
+<section class="trajectory-section">
+  <div class="trajectory-container">
+    
+    <header class="trajectory-header">
+      <h2 class="trajectory-title">{{ content()?.title }}</h2>
+      @if (content().subtitle; as subtitle) {
+        <p class="trajectory-subtitle">{{ subtitle }}</p>
+      }
+    </header>
+
+    <!-- Grade Logotipos Corporativos -->
+    <div class="partners-grid">
+      @for (partner of content().partners; track partner.name) {
+        <div class="partner-card" [style.background-color]="partner.backgroundColor" [style.--partner-text-color]="partner.color">
+          <div class="partner-img-box">
+            <!-- Caso não queira carregar as imagens físicas locais agora, o alt exibe o nome com elegância -->
+            <img [src]="'images/' + partner.image" [alt]="partner.name" class="partner-logo" [style.filter]="'grayscale(100%)'">
+          </div>
+          <div class="partner-info">
+            @if (partner.description; as description) {
+              <p class="partner-desc">{{ description }}</p>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (content()?.description) {
+      <footer class="trajectory-footer">
+        <p class="proverb-text">“{{ proverb().text }}@if (proverb().continuation; as continuation) {<span class="proverb-continuation"> {{ continuation }}”</span>} @else {”}@if (proverb().citation; as citation) {<span class="proverb-citation"> {{ citation }}</span>}</p>
+      </footer>
+    }
+  </div>
+</section>

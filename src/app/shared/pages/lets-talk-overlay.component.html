@@ -1,0 +1,139 @@
+@if (isOpen()) {
+  <div
+    class="overlay-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Fale com um Especialista"
+    (click)="onBackdropClick($event)"
+  >
+    <button
+      type="button"
+      class="overlay-close-btn"
+      aria-label="Fechar janela de contato"
+      (click)="close()"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M18 6L6 18" />
+        <path d="M6 6l12 12" />
+      </svg>
+    </button>
+
+    <div class="overlay-dialog-container">
+      <div class="talk-container">
+        <!-- Coluna Esquerda: Contexto -->
+        <div class="talk-info-box">
+          <div>
+            <h2 class="talk-title">{{ content().title }}</h2>
+            @if (content().subtitle; as subtitle) {
+              <p class="talk-subtitle">{{ subtitle }}</p>
+            }
+          </div>
+
+          <div class="talk-side-meta">
+            <span>{{ content().contactEmail || 'contato@videmundus.com' }}</span>
+            <span>Uberlândia • MG • Brasil</span>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Formulário Reativo -->
+        <div class="talk-form-wrapper">
+          @switch (senderMessageFormState()) {
+            @case ('success') {
+              <div class="success-form-message">
+                <h3 class="success-title">Mensagem enviada.</h3>
+                <div class="success-body-box">
+                  <p>Recebemos sua solicitação com sucesso.</p>
+                  <p>Nossa equipe analisará seu contexto e retornará em breve.</p>
+                </div>
+                <div class="success-divider"></div>
+                <div class="success-meta-footer">
+                  <span class="success-email-text">{{ content().contactEmail || 'contato@videmundus.com' }}</span>
+                  <span class="success-location-text">Uberlândia • MG • Brasil</span>
+                </div>
+              </div>
+            }
+
+            @case ('error') {
+              <div class="error-form-message">
+                <h3 class="error-box-title">Não foi possível enviar a mensagem.</h3>
+                <p class="error-box-text">
+                  Ocorreu uma falha de comunicação com o servidor. Tente novamente ou envie um e-mail direto para
+                  {{ content().contactEmail || 'contato@videmundus.com' }}.
+                </p>
+                <button type="button" class="retry-form-btn" (click)="resetError()">
+                  Tentar novamente
+                </button>
+              </div>
+            }
+
+            @default {
+              <form [formGroup]="contactForm" (ngSubmit)="onSubmitForm()" class="pure-contact-form" novalidate>
+                <div class="form-group">
+                  <label for="overlay-name">Nome</label>
+                  <input
+                    id="overlay-name"
+                    type="text"
+                    formControlName="name"
+                    placeholder="Seu nome ou empresa"
+                    maxlength="64"
+                  />
+                  @if (isFieldInvalid('name')) {
+                    <span class="validation-error-msg">Informe seu nome (mínimo de 3 caracteres).</span>
+                  }
+                </div>
+
+                <div class="form-group">
+                  <label for="overlay-email">E-mail</label>
+                  <input
+                    id="overlay-email"
+                    type="email"
+                    formControlName="emailToContact"
+                    placeholder="voce@empresa.com.br"
+                  />
+                  @if (isFieldInvalid('emailToContact')) {
+                    <span class="validation-error-msg">Informe um endereço de e-mail válido.</span>
+                  }
+                </div>
+
+                <div class="form-group">
+                  <label for="overlay-message">Mensagem</label>
+                  <textarea
+                    id="overlay-message"
+                    rows="4"
+                    formControlName="message"
+                    placeholder="Descreva brevemente seu cenário ou dúvida..."
+                    maxlength="256"
+                  ></textarea>
+                  <div class="textarea-footer">
+                    @if (isFieldInvalid('message')) {
+                      <span class="validation-error-msg">Escreva uma mensagem (mínimo de 3 caracteres).</span>
+                    } @else {
+                      <span></span>
+                    }
+                    <span
+                      class="char-counter"
+                      [class.counter-limit]="(contactForm.get('message')?.value?.length || 0) >= 240"
+                    >
+                      {{ contactForm.get('message')?.value?.length || 0 }}/256
+                    </span>
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  class="submit-form-btn"
+                  [disabled]="contactForm.invalid || senderMessageFormState() === 'submitting'"
+                >
+                  <span>
+                    {{ senderMessageFormState() === 'submitting' ? 'Enviando...' : 'Enviar mensagem' }}
+                  </span>
+                  <span class="btn-arrow">→</span>
+                </button>
+              </form>
+            }
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}

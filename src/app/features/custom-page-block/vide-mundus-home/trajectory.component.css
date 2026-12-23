@@ -1,0 +1,147 @@
+.trajectory-section {
+    background: #FAFAFA;
+    color: #171717;
+    padding: 120px 24px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.trajectory-container {
+    width: 100%;
+    max-width: 1200px;
+}
+
+.trajectory-header {
+    text-align: left;
+    margin-bottom: 64px;
+}
+
+.trajectory-title {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: .8rem;
+    font-weight: 400;
+    color: #111;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+
+.trajectory-subtitle {
+    margin: 24px 0 0;
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(min(7vw, 5vh), calc(2.6vw + 1.8vh), min(10vw, 5.2vh));
+    font-weight: 300;
+    color: #555;
+    line-height: 1.35;
+    letter-spacing: -.01em;
+}
+
+@media (width > 768px) {
+    .trajectory-subtitle {
+        font-size: clamp(min(4.9vw, 3.5vh), calc(1.82vw + 1.26vh), min(7vw, 3.64vh));
+    }
+}
+
+.partners-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 1fr;
+    gap: 24px;
+    width: 100%;
+}
+
+.partner-card {
+    container-type: inline-size;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.partner-card:hover {
+    border-color: #b5b5b5;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.03);
+    transform: translateY(-2px);
+}
+
+.partner-img-box {
+    width: 100%;
+    height: min(84px, 30cqw);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.partner-logo {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    filter: grayscale(100%) !important;
+}
+
+.partner-desc {
+    font-size: 0.82rem;
+    font-weight: 300;
+    color: var(--partner-text-color, #666666);
+    line-height: 1.4;
+    flex-grow: 1;
+    margin-bottom: 16px;
+}
+
+.trajectory-footer {
+    margin-top: 80px;
+    text-align: right;
+    border-top: 1px solid #e5e5e5;
+    padding-top: 64px;
+}
+
+.proverb-text {
+    margin: 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 1rem;
+    color: #737373;
+}
+
+.proverb-continuation,
+.proverb-citation {
+    display: block;
+}
+
+.proverb-citation {
+    margin-top: 0.75em;
+}
+
+@media (min-width: 960px) and (max-width: 1199px) {
+    .partner-desc { font-size: 1.1rem; }
+}
+
+@media (max-width: 1024px) {
+    .partners-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+    .trajectory-section { padding: 64px 8vw; }
+    .trajectory-footer {
+        text-align: center;
+    }
+    .proverb-text {
+        font-size: clamp(0.8rem, 2.4vw, 0.975rem);
+    }
+    .proverb-continuation,
+    .proverb-citation {
+        display: inline;
+        margin-top: 0;
+    }
+}
+@media (max-width: 640px) {
+    .partners-grid { grid-template-columns: 1fr; }
+}

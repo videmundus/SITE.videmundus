@@ -1,0 +1,113 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+		<title>Vide Mundus</title>
+
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link rel="stylesheet" href="header_latim.css">
+		<link rel="stylesheet" href="cards_products.css">
+		<link rel="stylesheet" href="main_menu.css">
+		<link rel="stylesheet" href="ecosystem.css">
+		<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+	</head>
+
+	<body>
+		<button class="menu-toggle" id="menuToggle">
+			<span></span>
+			<span></span>
+			<span></span>
+		</button>
+
+		<div class="fullscreen-menu" id="fullscreenMenu">
+			<div class="menu-content">
+				<div class="menu-section">
+					<span class="menu-label">Ecossistema Mundus</span>
+					<a href="#">Mundus Security</a>
+					<a href="#">Mundus Data Collector</a>
+					<a href="#">Mundus Crop Planning</a>
+					<br>
+				</div>
+
+				<div class="menu-section">
+					<span class="menu-label">Empresa</span>
+					<a href="#">Plataforma de serviços</a>
+					<a href="#">Consultoria Especializada</a>
+					<a href="#">Documentação</a>
+					<a href="#">Contato</a>
+					<a href="#">Sobre</a>
+					<br>
+				</div>
+			</div>
+		</div>
+	
+	
+		<div class="hero">
+			<div class="logo-wrapper">
+				<img src="imgs\videmundus.globe.300dpi.png" class="logo" alt="Vide Mundus">
+			</div>
+
+			<h1 class="titulo">
+				VIDE MUNDUM NOVIS OCULIS
+			</h1>
+
+			<p class="subtitulo">
+				Veja o mundo com novos olhos.
+			</p>
+			
+			<div class="scroll-indicator">
+				↓
+			</div>
+		</div>
+
+		<section class="ecosystem" id="ecosystem">
+			<div class="ecosystem-container">
+				<header class="ecosystem-header">
+					<h2 class="ecosystem-title">ECOSSISTEMA MUNDUS</h2>
+					<p class="ecosystem-subtitle">
+						Uma coleção de produtos criados para resolver problemas reais de identidade, dados e decisão.
+					</p>
+				</header>
+
+				<div class="ecosystem-cards">
+					<article class="ecosystem-card">
+						<span class="ecosystem-tag">Identidade</span>
+						<img src="imgs/icons/identity_card.png" class="ecosystem-icon ecosystem-icon--gray ecosystem-icon--soft" alt="Identidade do usuário (3D cinza)">
+						<h3 class="ecosystem-name">Mundus Security</h3>
+						<p class="ecosystem-description">Identidade e Governança.</p>
+						<a href="#" class="ecosystem-link">Conhecer produto</a>
+					</article>
+
+					<article class="ecosystem-card">
+						<span class="ecosystem-tag">Dados</span>
+						<img src="imgs/icons/data_3d.png" class="ecosystem-icon ecosystem-icon--gray" alt="Coleta de dados (3D)">
+						<h3 class="ecosystem-name">Mundus Data Collector</h3>
+						<p class="ecosystem-description">Coletor de Dados Florestais - Árvores e Auditoria de Cargas.</p>
+						<a href="#" class="ecosystem-link">Conhecer produto</a>
+					</article>
+
+					<article class="ecosystem-card">
+						<span class="ecosystem-tag">Decisão</span>
+						<img src="imgs/icons/plan_chart.png" class="ecosystem-icon ecosystem-icon--gray" alt="Planejamento (3D cinza)">
+						<h3 class="ecosystem-name">Mundus Crop Planning</h3>
+						<p class="ecosystem-description">Utilização de pesquisa operacional para planejamento de safras.</p>
+						<a href="#" class="ecosystem-link">Conhecer produto</a>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<script>
+			const toggle = document.getElementById('menuToggle');
+			const menu = document.getElementById('fullscreenMenu');
+			toggle.addEventListener('click', () => {
+				toggle.classList.toggle('active');
+				menu.classList.toggle('open');
+			});
+		</script>
+	</body>
+</html>

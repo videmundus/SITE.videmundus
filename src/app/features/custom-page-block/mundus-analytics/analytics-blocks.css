@@ -1,0 +1,22 @@
+.block-section {
+  padding: 6.5rem 1.75rem;
+}
+
+.block-container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.section-title-xl {
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .block-section {
+    padding: 4.5rem 1.25rem;
+  }
+}

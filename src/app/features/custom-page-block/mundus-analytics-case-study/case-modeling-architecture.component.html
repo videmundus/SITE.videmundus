@@ -1,0 +1,25 @@
+<section id="arquitetura-fluxo" class="doc-section">
+  <div class="section-eyebrow-row">
+    <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M4 6h16M4 12h16M4 18h10" />
+    </svg>
+    <span class="doc-badge">{{ badge() }}</span>
+  </div>
+
+  <h2 class="doc-h2-title">{{ title() }}</h2>
+
+  <div class="steps-stack">
+    @for (node of steps(); track node.step) {
+      <div class="step-row">
+        <span class="step-num">{{ node.step }}</span>
+        <div class="step-body">
+          <div class="node-top">
+            <h3>{{ node.title }}</h3>
+            <span class="node-pill">{{ node.detail }}</span>
+          </div>
+          <p>{{ node.description }}</p>
+        </div>
+      </div>
+    }
+  </div>
+</section>

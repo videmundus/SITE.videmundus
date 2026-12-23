@@ -1,0 +1,102 @@
+<div class="arch-wrapper">
+  <div class="section-eyebrow-row">
+    <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+      <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+    </svg>
+    <h2 class="doc-h2">{{ content().title }}</h2>
+  </div>
+
+  <!-- Painéis Comparativos -->
+  <div class="arch-columns">
+    <div class="arch-panel dark">
+      <div class="panel-header">
+        <span class="panel-dot human"></span>
+        <h3>{{ content().leftSubtitle }}</h3>
+      </div>
+      <div class="flow-steps">
+        @for (item of content().leftList; track item.title) {
+          <div class="flow-item">
+            <h4>{{ item.title }}</h4>
+            <p>{{ item.text }}</p>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="arch-panel dark">
+      <div class="panel-header">
+        <span class="panel-dot machine"></span>
+        <h3>{{ content().rightSubtitle }}</h3>
+      </div>
+      <div class="flow-steps">
+        @for (item of content().rightList; track item.title) {
+          <div class="flow-item">
+            <h4>{{ item.title }}</h4>
+            <p>{{ item.text }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Fluxograma Visual do Handshake M2M & Cache em RAM -->
+  @if (content().flowDiagram; as diagram) {
+    <div class="diagram-container">
+      <span class="sub-eyebrow">PIPELINE DE VALIDAÇÃO EM TEMPO DE EXECUÇÃO (RAM + M2M)</span>
+      <div class="diagram-pipeline">
+        @for (node of diagram; track node.step; let last = $last) {
+          <div class="pipeline-node">
+            <div class="node-left">
+              <span class="node-step">{{ node.step }}</span>
+              @if (!last) { <span class="node-line"></span> }
+            </div>
+            <div class="node-card">
+              <div class="node-top">
+                <code class="node-actor">{{ node.actor }}</code>
+                @if (node.detail) {
+                  <span class="node-pill">{{ node.detail }}</span>
+                }
+              </div>
+              <p class="node-action">{{ node.action }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- Tabela de Responsabilidades (SDK Client vs Guardião) -->
+  @if (content().responsibilityMatrix; as matrix) {
+    <div class="matrix-container">
+      <span class="sub-eyebrow">MATRIZ DE RESPONSABILIDADES DO SDK</span>
+      <div class="table-scroll">
+        <table class="resp-table">
+          <thead>
+            <tr>
+              <th>{{ matrix.columns[0] }}</th>
+              <th>{{ matrix.columns[1] }}</th>
+              <th>{{ matrix.columns[2] }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of matrix.rows; track row.feature) {
+              <tr>
+                <td class="col-feature">{{ row.feature }}</td>
+                <td>
+                  <span class="status-pill" [class.is-yes]="row.clientRole !== 'Não'">
+                    {{ row.clientRole }}
+                  </span>
+                </td>
+                <td>
+                  <span class="status-pill" [class.is-yes]="row.guardRole !== 'Não'">
+                    {{ row.guardRole }}
+                  </span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+</div>

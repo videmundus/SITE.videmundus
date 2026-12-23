@@ -1,0 +1,65 @@
+<section class="talk-section" id="contato">
+  <div class="talk-container">
+    <!-- Coluna Esquerda: Título e Proposta -->
+    <div class="talk-info-box">
+      <h2 class="talk-title">{{ content().title || 'CONTATO' }}</h2>
+      @if (content().subtitle; as subtitle) {
+        <p class="talk-subtitle">{{ subtitle }}</p>
+      }
+    </div>
+
+    <!-- Coluna Direita: Cartão Monolítico Minimalista -->
+    <div class="concierge-card">
+      <div class="concierge-top">
+        <span class="concierge-status">
+          <span class="status-dot"></span>
+          contato
+        </span>
+
+        <p class="concierge-copy">
+          {{
+            content().description ||
+              'Seu contato será respondido em breve, por algum profissional especializado.'
+          }}
+        </p>
+      </div>
+
+      <div class="concierge-actions">
+        <button type="button" class="open-overlay-btn" (click)="openConversation()">
+          <span>vamos conversar</span>
+          <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+        </button>
+
+        <div class="concierge-divider"></div>
+
+        <a
+          href="https://www.linkedin.com/company/videmundus"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="linkedin-presence"
+          aria-label="Acompanhe a vide mundus no LinkedIn"
+        >
+          <span class="linkedin-icon-box" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"
+              />
+            </svg>
+          </span>
+
+          <span class="linkedin-text">
+            <span class="linkedin-label">Presença institucional</span>
+            <span class="linkedin-handle">linkedin.com/company/videmundus</span>
+          </span>
+
+          <span class="external-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Rodapé Global -->
+    <footer class="talk-meta-footer">
+      <p>© 2026 vide mundus — Uberlândia • MG • Brasil</p>
+    </footer>
+  </div>
+</section>

@@ -1,0 +1,121 @@
+.section-easter-egg {
+  padding: clamp(24px, 4vh, 40px) 0 clamp(80px, 10vh, 110px);
+  background-color: #131314; /* Mantém o mesmo fundo contínuo da seção Aplicações */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.container {
+  width: 100%;
+  max-width: 1160px; /* Alinha exatamente com os cards de Aplicações acima */
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.easter-egg-frame {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(28px, 5vw, 56px);
+  padding: clamp(28px, 4vw, 44px) clamp(24px, 4vw, 48px);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-left: 2px solid #A8DCA8; /* Detalhe sutil remetendo ao verde binário */
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0%, rgba(0, 0, 0, 0.25) 100%);
+}
+
+.easter-egg-content {
+  flex: 1;
+  max-width: 720px;
+}
+
+.easter-egg-header {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.easter-egg-brand {
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: lowercase;
+  color: #ffffff;
+}
+
+.easter-egg-tag {
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: #A8DCA8;
+  opacity: 0.85;
+}
+
+.easter-egg-body {
+  font-size: clamp(0.98rem, 1.5vw, 1.05rem);
+  line-height: 1.75;
+  color: #a1a1aa;
+  margin: 0;
+}
+
+/* =========================================================================
+   LOGOTIPO ARBORIX NA DIREITA (PROPORCIONAL À ALTURA DAS LINHAS DE TEXTO)
+   ========================================================================= */
+.easter-egg-media {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arborix-logo {
+  width: clamp(132px, 14vw, 168px); /* Acompanha exatamente a altura do bloco de texto */
+  height: clamp(132px, 14vw, 168px);
+  object-fit: contain;
+  display: block;
+}
+
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .easter-egg-frame {
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 22px;
+    gap: 20px;
+  }
+
+  /* Libera o header e o texto para serem ordenados junto com o logotipo */
+  .easter-egg-content {
+    display: contents;
+  }
+
+  /* 1º: Título no topo */
+  .easter-egg-header {
+    order: 1;
+    width: 100%;
+    margin-bottom: 0;
+  }
+
+  /* 2º: Logotipo centralizado no meio */
+  .easter-egg-media {
+    order: 2;
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* 3º: Parágrafo logo abaixo */
+  .easter-egg-body {
+    order: 3;
+    width: 100%;
+  }
+
+  .arborix-logo {
+    width: 112px;
+    height: 112px;
+  }
+}

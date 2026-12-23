@@ -1,0 +1,71 @@
+.section {
+    background-color: #383838; 
+    color: #FFF; 
+}
+.columns { 
+    display: grid; 
+    grid-template-columns: 1fr; 
+    gap: 24px; 
+    margin-top: 48px; 
+}
+.card { 
+    background: #FFF; 
+    color: #F8F8F8; 
+    padding: 32px; 
+    border-radius: 12px;
+    font-family: 'Orbitron', 'Consolas', 'Roboto', sans-serif;
+}
+p.eyebrow {
+    font-size: 0.875rem;
+    color: #FFF;
+    margin-bottom: 15px;
+}
+h3 { 
+    font-size: 1.5rem; 
+    font-weight: 500; 
+    color: #383838;
+    font-family: 'Orbitron', 'Consolas', 'Roboto', sans-serif;
+}
+ul { 
+    padding-left: 0;
+    list-style: none;
+}
+li { 
+    margin: 14px 0; 
+    padding-left: 44px;
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #383838;
+    font-family: 'Orbitron', 'Consolas', 'Roboto', sans-serif;
+}
+span {
+    color: #383838;
+    flex-grow: 1;
+}
+.link-btn { 
+    background: none; 
+    border: none; 
+    color: #383838; 
+    font-size: 1.2rem; 
+    cursor: pointer; 
+    padding: 4px 8px; 
+    border-radius: 4px; 
+    transition: all 0.3s ease;
+    font-family: 'Orbitron', 'Consolas', 'Roboto', sans-serif;
+    flex-shrink: 0;
+}
+.link-btn:hover { 
+    color: #383838;
+    background-color: #F8F8F8;
+}
+.link-btn:focus-visible {
+    outline: 2px solid #383838;
+    outline-offset: 2px;
+}
+
+@media (max-width: 768px) { 
+    .columns { grid-template-columns: 1fr; gap: 24px; } 
+}

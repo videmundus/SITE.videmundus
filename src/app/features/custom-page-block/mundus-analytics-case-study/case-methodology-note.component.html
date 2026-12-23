@@ -1,0 +1,49 @@
+<section id="nota-metodologica" class="doc-section">
+  <div class="section-eyebrow-row">
+    <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+      <polyline points="14 2 14 8 20 8" />
+      <line x1="16" y1="13" x2="8" y2="13" />
+      <line x1="16" y1="17" x2="8" y2="17" />
+    </svg>
+    <span class="doc-badge">{{ badge() }}</span>
+  </div>
+
+  <h2 class="doc-h2-title">{{ title() }}</h2>
+
+  <p class="doc-p">{{ lead() }}</p>
+
+  <div class="premises-grid">
+    @for (item of premises(); track item.label) {
+      <div class="premise-card">
+        <span class="premise-label">{{ item.label }}</span>
+        <p class="premise-desc">{{ item.description }}</p>
+      </div>
+    }
+  </div>
+
+  <div class="methodology-callout">
+    <p>{{ disclaimer() }}</p>
+  </div>
+
+  @if (bibliographySource(); as source) {
+    <div class="methodology-callout bibliography-callout">
+      <span class="callout-label">{{ source.label }}</span>
+      <p>{{ source.description }}</p>
+      <a
+        [href]="source.url"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="callout-link"
+      >
+        <span>{{ source.linkLabel }}</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+          <polyline points="15 3 21 3 21 9" />
+          <line x1="10" y1="14" x2="21" y2="3" />
+        </svg>
+      </a>
+    </div>
+  }
+
+</section>
